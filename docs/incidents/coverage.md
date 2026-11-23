@@ -8,9 +8,9 @@
 
 ## 요약
 
-- 수집 사고: **393건** (게시일 2025-08-29 ~ 2026-11-18)
+- 수집 사고: **398건** (게시일 2025-08-29 ~ 2026-11-22)
 - 매핑 데이터: **47종**
-- 커버리지: **365/393 = 93%**
+- 커버리지: **368/398 = 92%**
 
 ## 업종별 커버리지
 
@@ -21,16 +21,16 @@
 | 환경·폐기물 | 13 | 13 | 100% ████████████████ |
 | 제조업 | 121 | 127 | 95% ███████████████ |
 | 창고·물류 | 12 | 13 | 92% ███████████████ |
-| 건설현장 | 150 | 167 | 90% ██████████████ |
+| 건설현장 | 152 | 170 | 89% ██████████████ |
 | 농림축산 | 19 | 22 | 86% ██████████████ |
-| 서비스·판매 | 5 | 6 | 83% █████████████ |
+| 서비스·판매 | 6 | 8 | 75% ████████████ |
 
 ## 사고 유형별 분포
 
 | 사고 유형 | 건수 | 미매핑 |
 |---|---:|---:|
-| 떨어짐 | 165 | 10 |
-| 깔림 | 67 | 4 |
+| 떨어짐 | 169 | 11 |
+| 깔림 | 68 | 5 |
 | 끼임 | 47 | 3 |
 | 맞음 | 45 | 5 |
 | 부딪힘 | 33 | 5 |
@@ -48,10 +48,12 @@
 
 ## 데이터 공백 큐
 
-미매핑 **28건** 중 최근 25건입니다. 각 항목이 곧 매핑 기여 대상입니다.
+미매핑 **30건** 중 최근 25건입니다. 각 항목이 곧 매핑 기여 대상입니다.
 
 | 발생 | 지역 | 업종 | 사고 |
 |---|---|---|---|
+| 2026-11-18 | 경기 부천시 | 건설현장 | [주차장 진입로가 파손되어 아래로 떨어짐](https://portal.kosha.or.kr/business-apply-search/etc-biz/acc-invest-act/cont2?bbsId=B2025021314108&pstNo=20261122181538CC1H8M) |
+| 2026-11-02 | 경기 용인시 | 서비스·판매 | [쓰러지는 세라믹 판넬에 깔림](https://portal.kosha.or.kr/business-apply-search/etc-biz/acc-invest-act/cont2?bbsId=B2025021314108&pstNo=20261122181236X2DIQF) |
 | 2026-11-13 | 전남 영암군 | 건설현장 | [후진하는 도로포장용 롤러에 부딪혀 깔림](https://portal.kosha.or.kr/business-apply-search/etc-biz/acc-invest-act/cont2?bbsId=B2025021314108&pstNo=20261118142354LJ2GX7) |
 | 2026-11-06 | 경남 양산시 | 건설현장 | [우회전하는 레미콘 차량에 부딪힘](https://portal.kosha.or.kr/business-apply-search/etc-biz/acc-invest-act/cont2?bbsId=B2025021314108&pstNo=202611121026564ZAL2Q) |
 | 2026-11-02 | 충북 영동군 | 제조업 | [시멘트 배합기 내부 청소 중 설비가 작동되며 끼임](https://portal.kosha.or.kr/business-apply-search/etc-biz/acc-invest-act/cont2?bbsId=B2025021314108&pstNo=202611051715151QBAJ1) |
@@ -75,8 +77,6 @@
 | 2025-10-15 | 전북 완주시 | 제조업 | [설비 점검 중 끼임](https://portal.kosha.or.kr/business-apply-search/etc-biz/acc-invest-act/cont2?bbsId=B2025021314108&pstNo=20251019184442K33GFN) |
 | 2025-09-29 | 경북 포항시 | 건설현장 | [천공작업 중 회전하는 드릴에 맞음](https://portal.kosha.or.kr/business-apply-search/etc-biz/acc-invest-act/cont2?bbsId=B2025021314108&pstNo=20251005075203PLL5NU) |
 | 2025-09-21 | 경북 경주시 | 농림축산 | [뒤로 밀리는 차량에 깔림](https://portal.kosha.or.kr/business-apply-search/etc-biz/acc-invest-act/cont2?bbsId=B2025021314108&pstNo=20250926180021JY2UZC) |
-| 2025-09-09 | 경기 시흥시 | 건설현장 | [임시 고정한 철제계단이 탈락되어 맞음](https://portal.kosha.or.kr/business-apply-search/etc-biz/acc-invest-act/cont2?bbsId=B2025021314108&pstNo=20250914175534CFHELJ) |
-| 2025-09-05 | 강원 태백시 | 농림축산 | [나무에서 열매 수확 작업 중 떨어짐](https://portal.kosha.or.kr/business-apply-search/etc-biz/acc-invest-act/cont2?bbsId=B2025021314108&pstNo=20250911153513WGNBHZ) |
 
 ---
 
