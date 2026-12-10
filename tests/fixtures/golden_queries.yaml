@@ -312,6 +312,9 @@
     - { mapping_id: hot-environment-work, law_id: osh-rule, article_ref: 제559조 }
     - { mapping_id: hot-environment-work, law_id: osh-rule, article_ref: 제567조 }
     - { mapping_id: hot-environment-work, law_id: osh-act, article_ref: 제125조 }
+    - { mapping_id: hot-environment-work, law_id: osh-rule, article_ref: 제561조 }
+    - { mapping_id: hot-environment-work, law_id: osh-rule, article_ref: 제562조 }
+    - { mapping_id: hot-environment-work, law_id: osh-rule, article_ref: 제572조 }
 - name: cold-query
   query:
     keywords: [한랭]
