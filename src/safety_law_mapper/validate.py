@@ -168,6 +168,9 @@ def validate_data(data_dir: Path | None = None, schema_dir: Path | None = None) 
                 fk = al.get("law_id")
                 if fk and fk not in law_ids:
                     errors.append(f"{path.name}: unknown law_id '{fk}' (not in data/laws)")
+                # Article order is deliberately not checked (#19). The list is
+                # served in file order, and authors lead with the article that
+                # answers the work (제200조 before 제38조), not the lowest number.
                 # valid_from <= valid_until when both present
                 for art in al.get("articles") or []:
                     if isinstance(art, dict):
