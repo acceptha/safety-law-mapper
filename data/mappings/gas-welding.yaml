@@ -48,8 +48,8 @@ applicable_laws:
         article_title: 화재위험작업 시의 준수사항
         obligation_type: general
         obligation_subject: employer
-        summary_ko: 가스 용접·용단은 화재위험작업이므로 작업 절차 수립, 위험물 현황 파악, 방호조치·소화기구 비치, 용접방화포 등 불티 비산방지, 환기, 비상조치 교육 이행 및 작업내용 서면 게시
-        valid_from: "2020-01-16"
+        summary_ko: 가스 용접·용단은 화재위험작업이므로 작업 절차 수립, 위험물 현황 파악, 방호조치·소화기구 비치, 용접방화포 등 불티 비산방지, 환기, 비상조치 교육 이행 및 작업내용 서면 게시. 용접방화포는 「소방시설 설치 및 관리에 관한 법률」 제40조제1항에 따라 성능인증을 받은 것을 사용(제2항제4호 후단)
+        valid_from: "2026-03-02"
         valid_until: null
         source_url: https://www.law.go.kr/법령/산업안전보건기준에관한규칙/제241조
       - article_ref: 제241조의2
