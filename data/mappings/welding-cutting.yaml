@@ -11,6 +11,14 @@ conditions:
 applicable_laws:
   - law_id: osh-rule
     articles:
+      - article_ref: 제239조
+        article_title: 위험물 등이 있는 장소에서 화기 등의 사용 금지
+        obligation_type: general
+        obligation_subject: employer
+        summary_ko: 위험물이 있어 폭발·화재가 발생할 우려가 있는 장소 또는 그 상부에서는 불꽃·아크를 발생하거나 고온으로 될 우려가 있는 화기·기계·기구·공구 등을 사용해서는 안 됨
+        valid_from: "2011-07-06"
+        valid_until: null
+        source_url: https://www.law.go.kr/법령/산업안전보건기준에관한규칙/제239조
       - article_ref: 제240조
         article_title: 유류 등이 있는 배관이나 용기의 용접 등
         obligation_type: general
@@ -38,5 +46,5 @@ applicable_laws:
 references:
   - title: KOSHA GUIDE 용접·용단 작업 안전
     url: https://www.kosha.or.kr/kosha/data/guidance.do
-last_verified: "2026-08-27"
+last_verified: "2026-12-10"
 verified_by: acceptha

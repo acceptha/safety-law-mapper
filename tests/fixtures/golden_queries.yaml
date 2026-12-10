@@ -524,3 +524,17 @@
   must_include_mappings: [work-at-height]
   must_include_articles:
     - { mapping_id: work-at-height, law_id: osh-rule, article_ref: 제43조 }
+- name: hot-work-where-hazardous-materials-are
+  query:
+    keywords: [용접, 위험물]
+  must_include_mappings: [welding-cutting, hazardous-chemicals-work]
+  must_include_articles:
+    - { mapping_id: welding-cutting, law_id: osh-rule, article_ref: 제239조 }
+    - { mapping_id: hazardous-chemicals-work, law_id: osh-rule, article_ref: 제239조 }
+- name: gas-welding-hazardous-place
+  query:
+    keywords: [가스용접]
+  top_mapping: gas-welding
+  must_include_articles:
+    - { mapping_id: gas-welding, law_id: osh-rule, article_ref: 제239조 }
+    - { mapping_id: gas-welding, law_id: osh-rule, article_ref: 제240조 }
