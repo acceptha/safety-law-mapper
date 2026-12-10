@@ -19,7 +19,7 @@ applicable_laws:
         obligation_type: general
         obligation_subject: employer
         summary_ko: 스쿠버 잠수작업은 잠수작업자 2명을 1조로 하고 작업 장소에 감시인을 두어 이상 유무를 감시. 실내 작업을 제외하고 비상기체통을 제공하며, 호흡용 기체통·비상기체통의 이상 유무와 저장 기체량을 확인해 작업자에게 알리고 이상이 있는 기체통은 제공 금지. 수중시계·수중압력계·예리한 칼 제공 및 부력조절기 착용
-        valid_from: "2017-12-28"
+        valid_from: "2018-06-29"
         valid_until: null
         source_url: https://www.law.go.kr/법령/산업안전보건기준에관한규칙/제545조
       - article_ref: 제547조
@@ -43,7 +43,7 @@ applicable_laws:
         obligation_type: inspection
         obligation_subject: employer
         summary_ko: 잠수작업 전 잠수기·압력조절기(표면공급식은 송기관 포함)와 사용할 잠수기구를 점검. 표면공급식은 공기압축기·수압펌프 매주 1회, 수중압력계 매월 1회, 수중시계 3개월 1회, 산소발생기 6개월 1회 이상 점검하고, 이상 발견 시 즉시 보수·교체
-        valid_from: "2017-12-28"
+        valid_from: "2018-06-29"
         valid_until: null
         source_url: https://www.law.go.kr/법령/산업안전보건기준에관한규칙/제552조
       - article_ref: 제548조
@@ -51,7 +51,7 @@ applicable_laws:
         obligation_type: provision
         obligation_subject: employer
         summary_ko: 실내 작업을 제외한 잠수작업 장소에 「해사안전법」 제85조제5항제2호에 따른 표시(잠수신호기) 게양
-        valid_from: "2017-12-28"
+        valid_from: "2018-06-29"
         valid_until: null
         source_url: https://www.law.go.kr/법령/산업안전보건기준에관한규칙/제548조
       - article_ref: 제557조
