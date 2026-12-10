@@ -315,7 +315,7 @@ unchanged_since:
     article_ref: 제13조
     valid_from: "2011-07-06"
     later_amendments: [144, 399]
-    reason: 제144호·제399호는 제2호(난간대)와 각 호 외의 부분 어미(하여야→해야)만 개정. 요약은 제4호(발끝막이판)
+    reason: 제144호·제399호는 제2호(난간대)와 각 호 외의 부분 어미(하여야→해야)만 개정. 요약은 제3호(발끝막이판)
   - mapping_id: falling-object-protection
     article_ref: 제14조
     valid_from: "2018-12-29"
