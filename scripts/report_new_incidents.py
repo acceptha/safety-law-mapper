@@ -65,6 +65,10 @@ def _applied(match) -> str:
     if match.is_gap:
         return "**없음**"
     lead = match.results[0].mapping.work_type.name_ko
+    if match.fallback:
+        # 작업을 읽어서 고른 조문이 아니다. 매핑된 줄과 같은 모양으로 실으면
+        # 읽는 사람이 구분할 수 없다.
+        return f"{lead} <sub>추정 — 일반 추락 폴백</sub>"
     return lead if len(match.results) == 1 else f"{lead} <sub>외 {len(match.results) - 1}종</sub>"
 
 
@@ -89,6 +93,7 @@ def render(pending: list[Incident], mappings: list, since: datetime.date, today:
 
     matches = {m.incident.pst_no: m for m in map_incidents(pending, mappings)}
     gaps = [i for i in pending if matches[i.pst_no].is_gap]
+    soft = [i for i in pending if matches[i.pst_no].fallback]
     reason = (
         f"{len(pending)}건 쌓임"
         if len(pending) >= THRESHOLD
@@ -98,7 +103,9 @@ def render(pending: list[Incident], mappings: list, since: datetime.date, today:
     lines = [
         f"{MENTION} {since} 이후 **{len(pending)}건**이 수집됐습니다. ({reason})",
         "",
-        f"- 조문을 받은 사고: **{len(pending) - len(gaps)}건**",
+        f"- 조문을 받은 사고: **{len(pending) - len(gaps) - len(soft)}건**",
+        f"- 일반 추락 조문만 받은 사고(폴백): **{len(soft)}건**"
+        + ("" if not soft else " — 작업 신호 없이 사고 유형만으로 붙인 추정입니다"),
         f"- 아직 못 받은 사고: **{len(gaps)}건**"
         + ("" if not gaps else " — 별도 이슈로도 올라갑니다"),
         "",

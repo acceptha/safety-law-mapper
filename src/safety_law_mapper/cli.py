@@ -92,7 +92,7 @@ def validate() -> None:
 
 @app.command()
 def incidents(
-    gaps: bool = typer.Option(False, "--gaps", help="미매핑 사고만 표시 (데이터 공백 큐)"),
+    gaps: bool = typer.Option(False, "--gaps", help="미매핑·폴백 사고만 표시 (데이터 공백 큐)"),
     since: str | None = typer.Option(None, "--since", help="게시일 하한 (YYYY-MM-DD)"),
     accident_type: str | None = typer.Option(None, "--type", "-t", help="사고 유형 (예: 떨어짐)"),
     limit: int = typer.Option(20, "--limit", "-n", help="표시 건수"),
@@ -100,7 +100,7 @@ def incidents(
     """KOSHA 사고속보를 적용 법령과 대조합니다 (수집: scripts/fetch_kosha_incidents.py)."""
     import datetime
 
-    from .incidents import coverage, load_incidents, map_incidents
+    from .incidents import load_incidents, map_incidents, tally
 
     records = load_incidents()
     if not records:
@@ -120,14 +120,24 @@ def incidents(
 
     ds = load_dataset()
     matches = map_incidents(records, list(ds.mappings.values()))
-    mapped, total = coverage(matches)
+    counts = tally(matches)
 
-    shown = [m for m in matches if m.is_gap] if gaps else matches
+    # 폴백(작업 신호 없이 사고 유형만으로 일반 추락 조문을 받은 사고)도 공백
+    # 큐에 남긴다. 조문은 보이지만 렉시콘이 그 작업을 읽지 못한 것은 그대로다.
+    # 미매핑을 앞에 둔다 — 보여 줄 조문조차 없는 쪽이 더 급하다.
+    shown = (
+        sorted((m for m in matches if m.needs_lexicon), key=lambda m: m.fallback)
+        if gaps
+        else matches
+    )
     if not shown:
         typer.echo("조건에 맞는 사고가 없습니다.")
         _finish(1)
 
-    typer.echo(f"사고 {total}건 중 매핑 {mapped}건 / 미매핑 {total - mapped}건")
+    typer.echo(
+        f"사고 {counts.total}건 중 매핑 {counts.mapped}건"
+        f" / 일반 추락 폴백 {counts.fallback}건 / 미매핑 {counts.unmapped}건"
+    )
     typer.echo("※ 아래는 해당 작업에 적용되는 조항이며, 이 사고의 위반 사실을 뜻하지 않습니다.")
     for m in shown[:limit]:
         inc = m.incident
@@ -149,6 +159,11 @@ def incidents(
         if m.is_gap:
             typer.echo("  ⚠️ 미매핑 — 적용 매핑 데이터 없음 (기여 대상)")
             continue
+        if m.fallback:
+            typer.echo(
+                "  △ 추정 — 작업 신호 없음. 사고 유형(떨어짐)만으로 일반 추락 조문을"
+                " 보입니다 (렉시콘 기여 대상)"
+            )
         for r in m.results[:3]:
             arts = [
                 f"{art.article_ref}"

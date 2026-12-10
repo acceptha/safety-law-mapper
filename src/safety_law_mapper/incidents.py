@@ -17,6 +17,7 @@ import re
 from dataclasses import dataclass
 from enum import Enum
 from pathlib import Path
+from typing import NamedTuple
 
 import yaml
 from pydantic import BaseModel, ConfigDict, Field
@@ -346,12 +347,35 @@ def build_incident(
 
 @dataclass(frozen=True)
 class IncidentMatch:
+    """한 사고의 대조 결과. 상태는 셋 중 하나다.
+
+    - **매핑** (`is_mapped`): 작업 키워드가 매핑을 가리켰다.
+    - **폴백** (`fallback`): 작업 신호는 없고, 사고 유형(떨어짐) 하나로 일반
+      추락 조문을 붙였다 (`_fall_fallback`). 조문은 보여 주지만 추정이고,
+      렉시콘이 이 사고의 작업을 아직 읽지 못한다는 사실은 그대로다.
+    - **미매핑** (`is_gap`): 보여 줄 조문이 없다.
+
+    폴백은 `is_gap` 이 아니다 — 조문이 있으니까. 하지만 매핑도 아니다.
+    커버리지에 섞어 세면 공백이 조용히 사라진다. 공백을 찾는 쪽은
+    `needs_lexicon` 을 본다.
+    """
+
     incident: Incident
     results: list[MatchResult]
+    fallback: bool = False
 
     @property
     def is_gap(self) -> bool:
         return not self.results
+
+    @property
+    def is_mapped(self) -> bool:
+        return bool(self.results) and not self.fallback
+
+    @property
+    def needs_lexicon(self) -> bool:
+        """기여 대상인가 — 미매핑이거나, 폴백으로만 조문을 받았거나."""
+        return not self.is_mapped
 
 
 def _fall_first(incident: Incident, results: list[MatchResult]) -> list[MatchResult]:
@@ -386,16 +410,49 @@ def _fall_first(incident: Incident, results: list[MatchResult]) -> list[MatchRes
     return lifted + rest
 
 
+_FALL_KEYWORD = "추락"
+
+
+def _fall_fallback(incident: Incident, mappings: list[Mapping]) -> list[MatchResult]:
+    """작업 신호가 하나도 없는 떨어짐 사고를 일반 추락 방호 매핑으로 보낸다.
+
+    '중심을 잃고 떨어짐', '건물 사이로 떨어짐'처럼 제목에 작업도 장소도 없는
+    사고가 있다. 렉시콘으로는 이을 표현이 없지만, 사람이 떨어졌다는 사실
+    하나로 제42조(추락의 방지)의 적용 영역임은 정해진다 — 제42조는 장소를
+    특정하지 않는다.
+
+    좁게 건다:
+      - 다른 매핑이 하나라도 잡혔으면 쓰지 않는다. 기존 순위는 바뀌지 않는다.
+      - 사고 유형이 '떨어짐' 하나일 때만. '떨어짐/깔림'은 물체가 떨어진
+        사고일 수 있다.
+      - '추락'을 정확히 키워드로 가진 매핑만. keyword_policy 가 그 소유자를
+        work-at-height 하나로 정해 두었다. 부분 일치는 따라오지 않는다.
+
+    매처(`match`)는 여전히 추측하지 않는다. `slm search` 와 MCP 는 영향 없다.
+    """
+    if incident.accident_type != [AccidentType.FALL]:
+        return []
+    return [
+        r
+        for r in match(mappings, Query(keywords=[_FALL_KEYWORD]))
+        if _FALL_KEYWORD in r.mapping.work_type.keywords
+    ]
+
+
 def map_incident(incident: Incident, mappings: list[Mapping]) -> IncidentMatch:
     """Rank mappings that apply to this incident's work type.
 
-    An incident with no extracted keywords matches nothing — the matcher
-    never guesses, and neither do we.
+    An incident with no extracted keywords matches nothing — with one
+    exception: a pure fall (떨어짐) falls back to the general fall-protection
+    mapping, flagged `fallback=True`. See `_fall_fallback`.
     """
-    if not incident.work_keywords:
-        return IncidentMatch(incident=incident, results=[])
-    results = match(mappings, Query(keywords=list(incident.work_keywords)))
-    return IncidentMatch(incident=incident, results=_fall_first(incident, results))
+    results: list[MatchResult] = []
+    if incident.work_keywords:
+        results = match(mappings, Query(keywords=list(incident.work_keywords)))
+    if results:
+        return IncidentMatch(incident=incident, results=_fall_first(incident, results))
+    fallback = _fall_fallback(incident, mappings)
+    return IncidentMatch(incident=incident, results=fallback, fallback=bool(fallback))
 
 
 def map_incidents(incidents: list[Incident], mappings: list[Mapping]) -> list[IncidentMatch]:
@@ -416,6 +473,29 @@ def gap_terms(matches: list[IncidentMatch]) -> list[tuple[str, int]]:
     return sorted(counts.items(), key=lambda kv: (-kv[1], kv[0]))
 
 
+class Tally(NamedTuple):
+    """매핑 / 폴백 / 미매핑 건수. 셋의 합이 전체다."""
+
+    mapped: int
+    fallback: int
+    unmapped: int
+
+    @property
+    def total(self) -> int:
+        return self.mapped + self.fallback + self.unmapped
+
+
+def tally(matches: list[IncidentMatch]) -> Tally:
+    fallback = sum(1 for m in matches if m.fallback)
+    unmapped = sum(1 for m in matches if m.is_gap)
+    return Tally(len(matches) - fallback - unmapped, fallback, unmapped)
+
+
 def coverage(matches: list[IncidentMatch]) -> tuple[int, int]:
-    """Return (mapped, total)."""
-    return sum(1 for m in matches if not m.is_gap), len(matches)
+    """Return (mapped, total).
+
+    폴백은 mapped 에 넣지 않는다. 사고 유형만으로 붙인 조문을 커버리지로
+    세면, 렉시콘이 읽지 못한 사고가 숫자에서 사라진다.
+    """
+    counts = tally(matches)
+    return counts.mapped, counts.total

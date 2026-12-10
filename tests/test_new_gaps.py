@@ -26,14 +26,19 @@ def _load_reporter():
     return module
 
 
-def _incident(pst_no: str, keywords: list[str], fetched_at: datetime.date) -> Incident:
+def _incident(
+    pst_no: str,
+    keywords: list[str],
+    fetched_at: datetime.date,
+    accident_type: list[str] | None = None,
+) -> Incident:
     return Incident(
         pst_no=pst_no,
         posted_at=datetime.date(2026, 8, 27),
         occurred_at=datetime.datetime(2026, 8, 19, 14, 8),
         region="부산 강서구",
         site_type=SiteType.CONSTRUCTION,
-        accident_type=[],
+        accident_type=accident_type or [],
         fatalities=1,
         work_keywords=keywords,
         source_url="https://portal.kosha.or.kr/test",
@@ -80,4 +85,47 @@ def test_rendered_body_links_the_source_and_carries_the_disclaimer(dataset):
     # 제목 앞의 "[8/19, 부산 강서구]"가 링크 라벨에 남으면 마크다운이 첫 ']'에서
     # 링크 텍스트를 끊어 링크가 깨진다.
     assert "[이동식 비계가 넘어져 떨어짐](" in body
+    assert "법적 판단을 대체하지 않습니다" in body
+
+
+def test_a_fallback_is_reported_apart_from_the_gaps(dataset):
+    """작업 신호 없는 떨어짐은 일반 추락 조문을 받는다. 그래도 알림에서 빠지면
+    안 된다 — 렉시콘이 그 작업을 읽지 못했다는 신호는 그대로이기 때문이다.
+    다만 '어떤 조문도 없다'와는 다른 일이라 섞지 않는다."""
+    reporter = _load_reporter()
+    mappings = list(dataset.mappings.values())
+    incidents = [
+        _incident("TODAYGAP000000000001", [], COLLECTED),
+        _incident("TODAYFALL00000000001", [], COLLECTED, ["떨어짐"]),
+        _incident("OLDFALL000000000001X", [], COLLECTED - datetime.timedelta(days=1), ["떨어짐"]),
+        _incident("MAPPEDFALL0000000001", ["이동식비계"], COLLECTED, ["떨어짐"]),
+    ]
+
+    gaps = reporter.new_gaps(incidents, mappings, COLLECTED)
+    fallbacks = reporter.new_fallbacks(incidents, mappings, COLLECTED)
+
+    assert [g.pst_no for g in gaps] == ["TODAYGAP000000000001"]
+    assert [f.pst_no for f in fallbacks] == ["TODAYFALL00000000001"]
+
+    body = reporter.render(gaps, [], fallbacks)
+    assert "**1건**이 어떤 조문도 가리키지 못했습니다" in body
+    assert "## 일반 추락 폴백 (낮은 우선순위)" in body
+    # 급한 것이 먼저다: 미매핑과 작업 지시 뒤에 폴백이 온다.
+    assert body.index("## 작업 지시") < body.index("## 일반 추락 폴백")
+
+
+def test_a_day_with_only_fallbacks_still_speaks_but_says_it_is_not_urgent(dataset):
+    """폴백뿐인 날에 침묵하면 그 사고는 어디에도 알려지지 않는다. 대신
+    '조문이 없다'고 말해서도, 매핑을 새로 만들라고 시켜서도 안 된다."""
+    reporter = _load_reporter()
+    fallback = _incident("TODAYFALL00000000001", [], COLLECTED, ["떨어짐"])
+
+    body = reporter.render([], reporter.empty_sections(list(dataset.mappings.values())), [fallback])
+
+    assert body.startswith(reporter.MENTION)
+    assert "미매핑은 없습니다" in body
+    assert "어떤 조문도 가리키지 못했습니다" not in body
+    assert "## 작업 지시" not in body
+    assert "## 아직 비어 있는 절" not in body
+    assert "lexicon.yaml" in body
     assert "법적 판단을 대체하지 않습니다" in body

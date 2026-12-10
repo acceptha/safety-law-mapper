@@ -1,5 +1,5 @@
 #!/usr/bin/env python
-"""오늘 수집분 중 **미매핑인 사고만** 골라 이슈 본문을 만든다.
+"""오늘 수집분 중 **미매핑·폴백인 사고만** 골라 이슈 본문을 만든다.
 
 Usage: python scripts/report_new_gaps.py [--date YYYY-MM-DD]
 
@@ -10,6 +10,12 @@ Usage: python scripts/report_new_gaps.py [--date YYYY-MM-DD]
 이미 맞는 조문으로 간다. 들어올 때마다 알리면 두 주 만에 아무도 보지 않게
 되고, 그러면 정작 손이 필요한 날의 알림도 같이 묻힌다. 실제로 사람이 할 일이
 생기는 것은 새 사고가 어떤 조문도 가리키지 못할 때뿐이다.
+
+**폴백도 알린다, 다만 따로.** 작업 신호가 없는 떨어짐 사고는 일반 추락 조문
+(제42조 계열)을 받는다(`incidents._fall_fallback`). 조문이 보인다고 여기서 빼면
+'렉시콘이 그 작업을 읽지 못했다'는 신호가 조용히 사라진다. 그래서 미매핑과
+섞지 않고 아래에 낮은 우선순위 절로 싣는다. 폴백만 있는 날에도 이슈는 열린다 —
+머리글이 그 사실을 말한다.
 
 `--date` 의 기본값은 오늘(UTC)이고, 이는 수집기가 `fetched_at` 에 적는 값과
 같은 기준이다. **수집 직후에 돌리는 것을 전제로 한다** — 며칠 지나서 돌리면
@@ -76,6 +82,26 @@ def new_gaps(
     return [m.incident for m in map_incidents(fresh, mappings) if m.is_gap]
 
 
+def new_fallbacks(
+    incidents: list[Incident], mappings: list, on: datetime.date
+) -> list[Incident]:
+    """`on` 에 수집된 사고 중 사고 유형만으로 일반 추락 조문을 받은 것."""
+    fresh = [i for i in incidents if i.fetched_at == on]
+    return [m.incident for m in map_incidents(fresh, mappings) if m.fallback]
+
+
+def _table(incidents: list[Incident]) -> list[str]:
+    lines = ["| 발생 | 지역 | 업종 | 사고 |", "|---|---|---|---|"]
+    for inc in incidents:
+        when = inc.occurred_at.date().isoformat() if inc.occurred_at else "-"
+        site = inc.site_type.value if inc.site_type else "-"
+        lines.append(
+            f"| {when} | {inc.region or '-'} | {site} | "
+            f"[{_link_label(inc.title)}]({inc.source_url}) |"
+        )
+    return lines
+
+
 def empty_sections(mappings: list) -> list[tuple[int, str, str]]:
     """(조문 수, 위치, 범위) — 매핑이 하나도 없는 절, 큰 것부터."""
     if not STRUCTURE.exists():
@@ -97,24 +123,27 @@ def empty_sections(mappings: list) -> list[tuple[int, str, str]]:
     return sorted(found, key=lambda row: -row[0])
 
 
-def render(gaps: list[Incident], sections: list[tuple[int, str, str]]) -> str:
-    if not gaps:
+def render(
+    gaps: list[Incident],
+    sections: list[tuple[int, str, str]],
+    fallbacks: list[Incident] | None = None,
+) -> str:
+    fallbacks = fallbacks or []
+    if not gaps and not fallbacks:
         return ""
-    lines = [
-        f"{MENTION} 오늘 수집분 중 **{len(gaps)}건**이 어떤 조문도 가리키지 못했습니다.",
-        "",
-        "| 발생 | 지역 | 업종 | 사고 |",
-        "|---|---|---|---|",
-    ]
-    for inc in gaps:
-        when = inc.occurred_at.date().isoformat() if inc.occurred_at else "-"
-        site = inc.site_type.value if inc.site_type else "-"
-        lines.append(
-            f"| {when} | {inc.region or '-'} | {site} | "
-            f"[{_link_label(inc.title)}]({inc.source_url}) |"
-        )
+    if gaps:
+        lines = [
+            f"{MENTION} 오늘 수집분 중 **{len(gaps)}건**이 어떤 조문도 가리키지 못했습니다.",
+            "",
+            *_table(gaps),
+        ]
+    else:
+        lines = [
+            f"{MENTION} 오늘 수집분에 미매핑은 없습니다. 다만 **{len(fallbacks)}건**이 "
+            "작업 신호 없이 일반 추락 조문만 받았습니다 — 급하지 않은 렉시콘 보강 대상입니다.",
+        ]
 
-    if sections:
+    if sections and gaps:
         lines += [
             "",
             "## 아직 비어 있는 절",
@@ -129,25 +158,42 @@ def render(gaps: list[Incident], sections: list[tuple[int, str, str]]) -> str:
         for count, where, span in sections[:EMPTY_SECTION_LIMIT]:
             lines.append(f"| {count} | {where} | {span} |")
 
+    if gaps:
+        lines += [
+            "",
+            "## 작업 지시",
+            "",
+            "아래를 Claude Code 에 그대로 붙여넣으면 됩니다.",
+            "",
+            "```",
+            "위 사고들의 원문을 읽고, 산업안전보건기준에 관한 규칙에서 해당 작업에",
+            "적용되는 조문을 찾아 매핑을 추가해 줘. 다음을 지켜야 한다:",
+            "",
+            "- 조문은 law.go.kr 원문으로 직접 확인한다. 추측해서 쓰지 않는다",
+            "- 해당 사고가 그 조문을 위반했다고 단정하지 않는다",
+            "- 새 매핑을 넣은 뒤 상위 3순위를 재어, 기존 사고의 순위가 틀어지지",
+            "  않았는지 확인한다 (넓은 매핑이 키워드를 쥐고 있으면 회수까지 필요하다)",
+            "- 조문이 없는 사고라면 없다고 보고하고 억지로 넣지 않는다",
+            "```",
+            "",
+            "조문이 이 규칙 밖(교통·선박 등)이면 **닫고 기록만 남깁니다.** "
+            "억지로 매핑을 만들면 정밀도가 떨어집니다.",
+        ]
+
+    if fallbacks:
+        lines += [
+            "",
+            "## 일반 추락 폴백 (낮은 우선순위)",
+            "",
+            f"아래 **{len(fallbacks)}건**은 작업·장소 표현을 읽지 못해 **사고 유형(떨어짐)만으로** "
+            "일반 추락 조문(제42조 계열, `work-at-height`)을 보이고 있습니다. 조문은 추정이고 "
+            "커버리지에 넣지 않습니다. 원문에 작업이나 장소를 가리키는 표현이 있으면 "
+            "`data/incidents/lexicon.yaml` 에 이어 주세요. 이을 표현이 없으면 그대로 두면 됩니다.",
+            "",
+            *_table(fallbacks),
+        ]
+
     lines += [
-        "",
-        "## 작업 지시",
-        "",
-        "아래를 Claude Code 에 그대로 붙여넣으면 됩니다.",
-        "",
-        "```",
-        "위 사고들의 원문을 읽고, 산업안전보건기준에 관한 규칙에서 해당 작업에",
-        "적용되는 조문을 찾아 매핑을 추가해 줘. 다음을 지켜야 한다:",
-        "",
-        "- 조문은 law.go.kr 원문으로 직접 확인한다. 추측해서 쓰지 않는다",
-        "- 해당 사고가 그 조문을 위반했다고 단정하지 않는다",
-        "- 새 매핑을 넣은 뒤 상위 3순위를 재어, 기존 사고의 순위가 틀어지지",
-        "  않았는지 확인한다 (넓은 매핑이 키워드를 쥐고 있으면 회수까지 필요하다)",
-        "- 조문이 없는 사고라면 없다고 보고하고 억지로 넣지 않는다",
-        "```",
-        "",
-        "조문이 이 규칙 밖(교통·선박 등)이면 **닫고 기록만 남깁니다.** "
-        "억지로 매핑을 만들면 정밀도가 떨어집니다.",
         "",
         "---",
         "",
@@ -170,9 +216,12 @@ def main() -> int:
     args = ap.parse_args()
 
     dataset = load_dataset()
+    incidents = load_incidents()
+    mappings = list(dataset.mappings.values())
     body = render(
-        new_gaps(load_incidents(), list(dataset.mappings.values()), args.date),
-        empty_sections(list(dataset.mappings.values())),
+        new_gaps(incidents, mappings, args.date),
+        empty_sections(mappings),
+        new_fallbacks(incidents, mappings, args.date),
     )
     if body:
         print(body)
