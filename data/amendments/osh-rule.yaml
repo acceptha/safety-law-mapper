@@ -1,0 +1,307 @@
+# 산업안전보건기준에 관한 규칙 — 개정 부령별 공포일·시행일 표
+#
+# `slm validate` 가 매핑의 valid_from 을 이 표와 대조한다(#22). 공포일이나
+# 달력에 없는 날짜가 시행일 자리에 들어오는 것을 막는 용도다.
+#
+# 모든 행은 law.go.kr 원문으로 확인한 것만 적는다. 기억으로 채우지 말 것.
+#   - promulgated_on / enforced_on / kind : 연혁 목록의 판 헤더
+#       [시행 YYYY. M. D.] [고용노동부령 제N호, YYYY. M. D., 일부개정]
+#   - deferrals : 그 부령 부칙 제1조(시행일)의 "다만" 단서.
+#       "공포 후 6개월이 경과한 날" 같은 상대 표기는 직접 계산하지 않고
+#       연혁 목록에 따로 올라온 판의 [시행 …] 날짜를 옮긴다.
+#       clause 는 부칙이 가리킨 범위를 원문 그대로 적는다.
+#   - scope: article — 그 조의 개정규정 전체가 유예됐다. 이 부령의 기본 시행일은
+#                      그 조문의 valid_from 이 될 수 없다.
+#     scope: partial — 그 조의 일부 항·호만 유예됐다. 요약한 의무가 어느 쪽인지에
+#                      따라 기본 시행일과 유예 시행일이 모두 가능하다.
+#
+# 2011. 7. 6. 전부개정(제30호)이 기준선이다. 그 이전(산업안전기준에 관한 규칙)은
+# 싣지 않는다.
+law_id: osh-rule
+source_url: https://www.law.go.kr/법령/산업안전보건기준에관한규칙
+last_verified: "2026-12-10"
+
+amendments:
+  - number: 30
+    kind: 전부개정
+    promulgated_on: "2011-07-06"
+    enforced_on: "2011-07-06"
+    source_url: https://www.law.go.kr/법령/산업안전보건기준에관한규칙/(00030,20110706)
+
+  - number: 49
+    kind: 일부개정
+    promulgated_on: "2012-03-05"
+    enforced_on: "2012-03-05"
+    source_url: https://www.law.go.kr/법령/산업안전보건기준에관한규칙/(00049,20120305)
+    deferrals:
+      - enforced_on: "2012-09-06"
+        scope: article
+        articles: [제79조의2]
+        clause: 제79조의2
+
+  - number: 54
+    kind: 일부개정
+    promulgated_on: "2012-05-31"
+    enforced_on: "2012-05-31"
+    source_url: https://www.law.go.kr/법령/산업안전보건기준에관한규칙/(00054,20120531)
+
+  - number: 77
+    kind: 일부개정
+    promulgated_on: "2013-03-21"
+    enforced_on: "2013-03-21"
+    source_url: https://www.law.go.kr/법령/산업안전보건기준에관한규칙/(00077,20130321)
+    deferrals:
+      - enforced_on: "2013-07-01"
+        scope: article
+        articles: [제142조]
+        clause: 제142조 및 별표 12
+
+  - number: 78
+    kind: 타법개정
+    promulgated_on: "2013-03-23"
+    enforced_on: "2013-03-23"
+    source_url: https://www.law.go.kr/법령/산업안전보건기준에관한규칙/(00078,20130323)
+
+  - number: 111
+    kind: 일부개정
+    promulgated_on: "2014-09-30"
+    enforced_on: "2014-09-30"
+    source_url: https://www.law.go.kr/법령/산업안전보건기준에관한규칙/(00111,20140930)
+
+  # 공포일과 시행일이 다르다. 2014-12-31 은 어떤 조문의 시행일도 아니다.
+  - number: 117
+    kind: 타법개정
+    promulgated_on: "2014-12-31"
+    enforced_on: "2015-01-01"
+    source_url: https://www.law.go.kr/법령/산업안전보건기준에관한규칙/(00117,20141231)
+
+  - number: 144
+    kind: 일부개정
+    promulgated_on: "2015-12-31"
+    enforced_on: "2015-12-31"
+    source_url: https://www.law.go.kr/법령/산업안전보건기준에관한규칙/(00144,20151231)
+
+  - number: 153
+    kind: 일부개정
+    promulgated_on: "2016-04-07"
+    enforced_on: "2016-04-07"
+    source_url: https://www.law.go.kr/법령/산업안전보건기준에관한규칙/(00153,20160407)
+
+  - number: 160
+    kind: 일부개정
+    promulgated_on: "2016-07-11"
+    enforced_on: "2016-07-11"
+    source_url: https://www.law.go.kr/법령/산업안전보건기준에관한규칙/(00160,20160711)
+
+  - number: 179
+    kind: 타법개정
+    promulgated_on: "2017-02-03"
+    enforced_on: "2017-02-03"
+    source_url: https://www.law.go.kr/법령/산업안전보건기준에관한규칙/(00179,20170203)
+
+  - number: 182
+    kind: 일부개정
+    promulgated_on: "2017-03-03"
+    enforced_on: "2017-03-03"
+    source_url: https://www.law.go.kr/법령/산업안전보건기준에관한규칙/(00182,20170303)
+
+  - number: 206
+    kind: 일부개정
+    promulgated_on: "2017-12-28"
+    enforced_on: "2017-12-28"
+    source_url: https://www.law.go.kr/법령/산업안전보건기준에관한규칙/(00206,20171228)
+    deferrals:
+      - enforced_on: "2018-06-29"
+        scope: article
+        articles: [제536조의2, 제545조, 제546조, 제547조, 제548조, 제552조]
+        clause: 제536조의2, 제545조부터 제547조까지, 제548조 및 제552조
+      - enforced_on: "2018-12-29"
+        scope: partial
+        articles: [제14조, 제42조]
+        clause: 제14조제2항 후단 및 제42조제3항
+
+  - number: 215
+    kind: 일부개정
+    promulgated_on: "2018-03-30"
+    enforced_on: "2018-03-30"
+    source_url: https://www.law.go.kr/법령/산업안전보건기준에관한규칙/(00215,20180330)
+
+  - number: 225
+    kind: 일부개정
+    promulgated_on: "2018-08-14"
+    enforced_on: "2018-08-14"
+    source_url: https://www.law.go.kr/법령/산업안전보건기준에관한규칙/(00225,20180814)
+
+  - number: 242
+    kind: 일부개정
+    promulgated_on: "2019-01-31"
+    enforced_on: "2019-01-31"
+    source_url: https://www.law.go.kr/법령/산업안전보건기준에관한규칙/(00242,20190131)
+
+  - number: 251
+    kind: 일부개정
+    promulgated_on: "2019-04-19"
+    enforced_on: "2019-04-19"
+    source_url: https://www.law.go.kr/법령/산업안전보건기준에관한규칙/(00251,20190419)
+    deferrals:
+      - enforced_on: "2020-04-20"
+        scope: article
+        articles: [제415조]
+        clause: 제415조
+
+  - number: 263
+    kind: 타법개정
+    promulgated_on: "2019-10-15"
+    enforced_on: "2019-10-15"
+    source_url: https://www.law.go.kr/법령/산업안전보건기준에관한규칙/(00263,20191015)
+
+  - number: 270
+    kind: 타법개정
+    promulgated_on: "2019-12-23"
+    enforced_on: "2019-12-23"
+    source_url: https://www.law.go.kr/법령/산업안전보건기준에관한규칙/(00270,20191223)
+
+  # 공포일과 기본 시행일이 다르다. 2019-12-26 은 어떤 조문의 시행일도 아니다.
+  - number: 273
+    kind: 일부개정
+    promulgated_on: "2019-12-26"
+    enforced_on: "2020-01-16"
+    source_url: https://www.law.go.kr/법령/산업안전보건기준에관한규칙/(00273,20191226)
+    deferrals:
+      - enforced_on: "2021-01-16"
+        scope: article
+        articles: [제179조]
+        clause: 제179조
+      - enforced_on: "2021-01-16"
+        scope: partial
+        articles: [제43조, 제442조, 제503조]
+        clause: 제43조제1항 후단, 제442조제1항 각 호 외의 부분 단서 및 제503조제3항
+
+  - number: 321
+    kind: 일부개정
+    promulgated_on: "2021-05-28"
+    enforced_on: "2021-05-28"
+    source_url: https://www.law.go.kr/법령/산업안전보건기준에관한규칙/(00321,20210528)
+
+  - number: 337
+    kind: 일부개정
+    promulgated_on: "2021-11-19"
+    enforced_on: "2021-11-19"
+    source_url: https://www.law.go.kr/법령/산업안전보건기준에관한규칙/(00337,20211119)
+
+  - number: 362
+    kind: 일부개정
+    promulgated_on: "2022-08-10"
+    enforced_on: "2022-08-10"
+    source_url: https://www.law.go.kr/법령/산업안전보건기준에관한규칙/(00362,20220810)
+
+  - number: 367
+    kind: 일부개정
+    promulgated_on: "2022-10-18"
+    enforced_on: "2022-10-18"
+    source_url: https://www.law.go.kr/법령/산업안전보건기준에관한규칙/(00367,20221018)
+    deferrals:
+      - enforced_on: "2023-07-01"
+        scope: article
+        articles: [제221조의2, 제221조의3, 제221조의4]
+        clause: 제221조의2부터 제221조의4까지
+      - enforced_on: "2023-10-19"
+        scope: partial
+        articles: [제449조]
+        clause: 제449조제2항 및 별표 12 제1호부터 제3호까지
+
+  - number: 399
+    kind: 일부개정
+    promulgated_on: "2023-11-14"
+    enforced_on: "2023-11-14"
+    source_url: https://www.law.go.kr/법령/산업안전보건기준에관한규칙/(00399,20231114)
+    deferrals:
+      - enforced_on: "2024-01-01"
+        scope: partial
+        articles: [제39조]
+        clause: 제39조제1항 본문
+
+  - number: 416
+    kind: 타법개정
+    promulgated_on: "2024-06-12"
+    enforced_on: "2024-06-12"
+    source_url: https://www.law.go.kr/법령/산업안전보건기준에관한규칙/(00416,20240612)
+
+  - number: 417
+    kind: 일부개정
+    promulgated_on: "2024-06-28"
+    enforced_on: "2024-06-28"
+    source_url: https://www.law.go.kr/법령/산업안전보건기준에관한규칙/(00417,20240628)
+    deferrals:
+      - enforced_on: "2024-12-29"
+        scope: article
+        articles: [제130조]
+        clause: 제130조
+      # "공포 후 1년이 경과한 날"은 연혁 헤더 기준 2025-06-29 다. 2025-06-28 이 아니다.
+      - enforced_on: "2025-06-29"
+        scope: partial
+        articles: [제87조, 제184조]
+        clause: 제87조제8항 및 제9항, 제184조제5호
+
+  - number: 448
+    kind: 일부개정
+    promulgated_on: "2025-07-17"
+    enforced_on: "2025-07-17"
+    source_url: https://www.law.go.kr/법령/산업안전보건기준에관한규칙/(00448,20250717)
+
+  - number: 450
+    kind: 일부개정
+    promulgated_on: "2025-09-01"
+    enforced_on: "2025-09-01"
+    source_url: https://www.law.go.kr/법령/산업안전보건기준에관한규칙/(00450,20250901)
+    deferrals:
+      - enforced_on: "2026-03-02"
+        scope: partial
+        articles: [제241조]
+        clause: 제241조제2항제4호 후단
+
+  - number: 453
+    kind: 타법개정
+    promulgated_on: "2025-10-01"
+    enforced_on: "2025-10-01"
+    source_url: https://www.law.go.kr/법령/산업안전보건기준에관한규칙/(00453,20251001)
+
+  - number: 454
+    kind: 일부개정
+    promulgated_on: "2025-12-01"
+    enforced_on: "2025-12-01"
+    source_url: https://www.law.go.kr/법령/산업안전보건기준에관한규칙/(00454,20251201)
+
+# 이 규칙을 넣기 전부터 데이터에 있던 위반. 규칙이 CI 를 깨지 않도록 여기 적어
+# 두고, 매핑을 고치면 해당 줄을 지운다. 새 항목을 여기에 추가해 검증을
+# 통과시키지 말 것 — 표가 틀렸다면 표를 고치고, 날짜가 틀렸다면 매핑을 고친다.
+known_exceptions:
+  # 제417호 부칙: 제87조제8항·제9항은 "공포 후 1년이 경과한 날"부터 시행.
+  # 연혁 헤더는 [시행 2025. 6. 29.] 이다. 2025-06-28 은 어떤 판의 시행일도 아니다.
+  - mapping_id: carwash-operation
+    article_ref: 제87조
+    valid_from: "2025-06-28"
+    reason: 제417호 유예 시행일은 2025-06-29 (하루 이르게 기록됨)
+  - mapping_id: compactor-crusher-work
+    article_ref: 제87조
+    valid_from: "2025-06-28"
+    reason: 제417호 유예 시행일은 2025-06-29 (하루 이르게 기록됨)
+  - mapping_id: machine-servicing
+    article_ref: 제87조
+    valid_from: "2025-06-28"
+    reason: 제417호 유예 시행일은 2025-06-29 (하루 이르게 기록됨)
+  # 제206호 부칙: 제545조부터 제547조까지, 제548조 및 제552조의 개정규정은
+  # "공포 후 6개월이 경과한 날"부터 시행. 연혁 헤더는 [시행 2018. 6. 29.] 이다.
+  # 2017-12-28 은 이 조문들에는 공포일일 뿐이다.
+  - mapping_id: diving-work
+    article_ref: 제545조
+    valid_from: "2017-12-28"
+    reason: 제206호가 이 조의 개정규정을 2018-06-29 로 유예 (공포일이 기록됨)
+  - mapping_id: diving-work
+    article_ref: 제548조
+    valid_from: "2017-12-28"
+    reason: 제206호가 이 조의 개정규정을 2018-06-29 로 유예 (공포일이 기록됨)
+  - mapping_id: diving-work
+    article_ref: 제552조
+    valid_from: "2017-12-28"
+    reason: 제206호가 이 조의 개정규정을 2018-06-29 로 유예 (공포일이 기록됨)

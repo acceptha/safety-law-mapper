@@ -10,6 +10,7 @@ from pathlib import Path
 import jsonschema
 import yaml
 
+from .amendments import AmendmentTable, iter_amendment_files
 from .loader import default_data_dir, iter_law_files, iter_mapping_files
 
 _PACKAGED_SCHEMAS = Path(__file__).parent / "schemas"
@@ -146,6 +147,26 @@ def validate_data(data_dir: Path | None = None, schema_dir: Path | None = None) 
                 errors.append(f"{path.name}: duplicate law_id '{law_id}'")
             law_ids.add(law_id)
 
+    # 개정 부령 시행일 표 (#22). 표가 있는 법령만 valid_from 을 대조한다.
+    amendment_tables: dict[str, AmendmentTable] = {}
+    amendment_files = iter_amendment_files(data_dir)
+    if amendment_files:
+        amendments_schema = _load_schema(schema_dir, "amendments.schema.json")
+    for path in amendment_files:
+        checked += 1
+        doc = yaml.safe_load(path.read_text(encoding="utf-8"))
+        schema_errors = _schema_errors(_to_jsonable(doc), amendments_schema, path.name)
+        if schema_errors:
+            errors.extend(schema_errors)
+            continue
+        table = AmendmentTable.from_doc(doc, path.name)
+        if table.law_id != path.stem:
+            errors.append(f"{path.name}: law_id '{table.law_id}' 가 파일명과 다릅니다")
+        if table.law_id not in law_ids:
+            errors.append(f"{path.name}: unknown law_id '{table.law_id}' (not in data/laws)")
+        errors.extend(table.consistency_errors())
+        amendment_tables[table.law_id] = table
+
     mapping_ids: set[str] = set()
     keyword_owners: dict[str, list[str]] = defaultdict(list)
     for path in iter_mapping_files(data_dir):
@@ -172,6 +193,7 @@ def validate_data(data_dir: Path | None = None, schema_dir: Path | None = None) 
                 # served in file order, and authors lead with the article that
                 # answers the work (제200조 before 제38조), not the lowest number.
                 # valid_from <= valid_until when both present
+                table = amendment_tables.get(fk)
                 for art in al.get("articles") or []:
                     if isinstance(art, dict):
                         vf, vu = art.get("valid_from"), art.get("valid_until")
@@ -179,6 +201,13 @@ def validate_data(data_dir: Path | None = None, schema_dir: Path | None = None) 
                             errors.append(
                                 f"{path.name}: {art.get('article_ref')}: valid_from {vf} > valid_until {vu}"
                             )
+                        ref = art.get("article_ref")
+                        if table and vf and isinstance(ref, str):
+                            problem = table.problem(ref, str(vf))
+                            if problem and not table.is_known_exception(
+                                str(mapping_id), ref, str(vf)
+                            ):
+                                errors.append(f"{path.name}: {ref}: valid_from {problem}")
         # Employee range sanity
         cond = doc.get("conditions") or {}
         mn, mx = cond.get("min_employees"), cond.get("max_employees")

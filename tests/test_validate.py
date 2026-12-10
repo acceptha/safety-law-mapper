@@ -1,5 +1,8 @@
 import shutil
 
+import yaml
+
+from safety_law_mapper.amendments import AmendmentTable
 from safety_law_mapper.validate import validate_data
 
 from .conftest import DATA_DIR, SCHEMA_DIR
@@ -127,3 +130,157 @@ def test_owner_itself_is_not_warned():
     """소유자가 자기 일반어를 갖는 것은 정상이다."""
     report = validate_data(DATA_DIR, SCHEMA_DIR)
     assert not any("'추락'" in w for w in report.warnings), report.warnings
+
+
+# --- 개정 부령 시행일 표 대조 (#22) ---------------------------------------
+
+
+def _amendment_table():
+    path = DATA_DIR / "amendments" / "osh-rule.yaml"
+    return AmendmentTable.from_doc(yaml.safe_load(path.read_text(encoding="utf-8")), path.name)
+
+
+def _rewrite_yaml(path, edit) -> None:
+    doc = yaml.safe_load(path.read_text(encoding="utf-8"))
+    edit(doc)
+    path.write_text(yaml.safe_dump(doc, allow_unicode=True, sort_keys=False), encoding="utf-8")
+
+
+def _set_valid_from(data, mapping_file: str, article_ref: str, date: str) -> None:
+    """복사한 데이터에서 한 조문의 valid_from 을 바꾼다. 못 찾으면 실패한다."""
+    hits = []
+
+    def edit(doc):
+        for law in doc["applicable_laws"]:
+            for article in law["articles"]:
+                if law["law_id"] == "osh-rule" and article["article_ref"] == article_ref:
+                    article["valid_from"] = date
+                    hits.append(article_ref)
+
+    _rewrite_yaml(data / "mappings" / mapping_file, edit)
+    assert hits, f"{mapping_file}: {article_ref} 를 찾지 못했습니다"
+
+
+def _valid_from_errors(report) -> list[str]:
+    return [e for e in report.errors if "valid_from" in e]
+
+
+def test_enforcement_date_passes(tmp_path):
+    """제417호는 공포한 날(2024-06-28)부터 시행한다."""
+    data = _copy_data(tmp_path)
+    _set_valid_from(data, "work-at-height.yaml", "제42조", "2024-06-28")
+    report = validate_data(data, SCHEMA_DIR)
+    assert report.ok, report.errors
+
+
+def test_promulgation_date_is_rejected(tmp_path):
+    """제273호는 2019-12-26 공포, 2020-01-16 시행. 공포일은 시행일 자리에 못 온다."""
+    data = _copy_data(tmp_path)
+    _set_valid_from(data, "work-at-height.yaml", "제42조", "2019-12-26")
+    errors = _valid_from_errors(validate_data(data, SCHEMA_DIR))
+    assert len(errors) == 1, errors
+    assert "work-at-height.yaml: 제42조" in errors[0]
+    assert "제273호의 공포일" in errors[0] and "2020-01-16" in errors[0]
+
+
+def test_wholly_deferred_article_must_use_its_deferral_date(tmp_path):
+    """제179조는 제273호 부칙 단서로 2021-01-16 시행 — 기본 시행일도 틀린 값이다."""
+    table = _amendment_table()
+    assert table.problem("제179조", "2021-01-16") is None
+    for wrong in ("2020-01-16", "2019-12-26"):
+        assert "2021-01-16" in table.problem("제179조", wrong)
+    # 제367호 굴착기 조문
+    assert table.problem("제221조의2", "2023-07-01") is None
+    assert "2023-07-01" in table.problem("제221조의2", "2022-10-18")
+
+    data = _copy_data(tmp_path)
+    _set_valid_from(data, "forklift-operation.yaml", "제179조", "2020-01-16")
+    errors = _valid_from_errors(validate_data(data, SCHEMA_DIR))
+    assert len(errors) == 1 and "제179조" in errors[0] and "유예" in errors[0], errors
+
+
+def test_deferral_date_belongs_only_to_its_articles():
+    """2023-07-01 은 제221조의2~4 만의 시행일이다."""
+    problem = _amendment_table().problem("제42조", "2023-07-01")
+    assert problem and "제367호" in problem and "2022-10-18" in problem
+
+
+def test_partially_deferred_article_accepts_both_dates():
+    """제442조는 제1항 단서만 유예됐다. 요약한 의무에 따라 두 날짜가 모두 가능하다."""
+    table = _amendment_table()
+    assert table.problem("제442조", "2020-01-16") is None
+    assert table.problem("제442조", "2021-01-16") is None
+
+
+def test_unknown_date_tells_the_contributor_to_add_a_verified_row(tmp_path):
+    data = _copy_data(tmp_path)
+    _set_valid_from(data, "work-at-height.yaml", "제42조", "2022-02-02")
+    errors = _valid_from_errors(validate_data(data, SCHEMA_DIR))
+    assert len(errors) == 1, errors
+    assert "표에 없는 날짜" in errors[0]
+    assert "data/amendments/osh-rule.yaml" in errors[0]
+
+
+def test_off_by_one_date_gets_a_nearby_hint():
+    """'공포 후 1년이 경과한 날'은 2025-06-29 다. 하루 이른 값에 맞는 날짜를 알려 준다."""
+    problem = _amendment_table().problem("제87조", "2025-06-28")
+    assert problem and "2025-06-29(제417호)" in problem
+
+
+def test_date_before_the_full_revision_is_rejected():
+    problem = _amendment_table().problem("제42조", "2009-01-01")
+    assert problem and "2011-07-06" in problem
+
+
+def test_law_without_a_table_is_not_checked(tmp_path):
+    """표가 없는 법령의 날짜는 이 규칙이 건드리지 않는다."""
+    data = _copy_data(tmp_path)
+    (data / "amendments" / "osh-rule.yaml").unlink()
+    _set_valid_from(data, "work-at-height.yaml", "제42조", "2019-12-26")
+    report = validate_data(data, SCHEMA_DIR)
+    assert report.ok, report.errors
+
+
+def test_known_exceptions_are_the_only_offenders_in_seed_data(tmp_path):
+    """표의 known_exceptions 를 비우면 드러나는 위반은 전부 거기 적힌 것이어야 한다.
+
+    매핑이 먼저 고쳐져 목록에만 남는 것은 허용한다(그때 목록에서 지운다).
+    """
+    data = _copy_data(tmp_path)
+    listed = set()
+
+    def edit(doc):
+        for e in doc["known_exceptions"]:
+            listed.add((f"{e['mapping_id']}.yaml", e["article_ref"], e["valid_from"]))
+        doc["known_exceptions"] = []
+
+    _rewrite_yaml(data / "amendments" / "osh-rule.yaml", edit)
+    surfaced = set()
+    for error in _valid_from_errors(validate_data(data, SCHEMA_DIR)):
+        file_name, ref, rest = error.split(": ", 2)
+        surfaced.add((file_name, ref, rest.split()[1]))
+    assert surfaced <= listed, surfaced - listed
+
+
+def test_inconsistent_table_is_caught(tmp_path):
+    """시행일이 공포일보다 빠른 행은 표 자체의 오류다."""
+    data = _copy_data(tmp_path)
+
+    def edit(doc):
+        row = next(a for a in doc["amendments"] if a["number"] == 273)
+        row["enforced_on"] = "2019-01-16"
+
+    _rewrite_yaml(data / "amendments" / "osh-rule.yaml", edit)
+    report = validate_data(data, SCHEMA_DIR)
+    assert any("제273호" in e and "공포일" in e for e in report.errors), report.errors
+
+
+def test_table_schema_violation_is_caught(tmp_path):
+    data = _copy_data(tmp_path)
+
+    def edit(doc):
+        del doc["amendments"][0]["promulgated_on"]
+
+    _rewrite_yaml(data / "amendments" / "osh-rule.yaml", edit)
+    report = validate_data(data, SCHEMA_DIR)
+    assert any("osh-rule.yaml" in e and "promulgated_on" in e for e in report.errors), report.errors
