@@ -74,8 +74,84 @@ verified_by: null                    # 확인자 GitHub 핸들
 
 ### 통제 어휘
 
-- `work_type.category`: `hot-work`, `confined-space`, `work-at-height`, `lifting`, `excavation`, `electrical`, `chemical-handling`, `machinery`, `demolition`, `transport`, `physical-hazard`(소음·고열·한랭·방사선·진동 등 물리적 유해인자)
+- `work_type.category`: `hot-work`, `confined-space`, `work-at-height`, `lifting`, `excavation`, `electrical`, `chemical-handling`, `machinery`, `demolition`, `transport`, `physical-hazard`(소음·고열·한랭·방사선·진동 등 물리적 유해인자), `forestry`(벌목 등 임업), `falling-object`(낙하물·전도 — 피해자가 아래에 있는 위험)
 - `obligation_type`: `general`, `appointment`(선임), `measurement`(측정), `education`(교육), `report`(보고), `permit`(허가), `inspection`(점검), `provision`(지급/설치)
+- `conditions.equipment`: 아래 [설비 통제 어휘](#conditionsequipment--설비-통제-어휘) 표의 값
+
+`category`와 `obligation_type`은 스키마가 enum 으로 막습니다. `equipment`와 `substances`는 **슬러그 모양만** 검사하므로(`^[a-z0-9]+(-[a-z0-9]+)*$`) 목록에 없는 값을 써도 `slm validate`가 통과합니다. 그래서 아래 목록을 사람이 지켜야 합니다.
+
+### `conditions.equipment` — 설비 통제 어휘
+
+현재 데이터에 있는 값은 **17종**입니다(2026-12-10, 매핑 47건 기준). 새 값을 만들기 전에 이 표에 같은 설비가 있는지 먼저 보세요 — `welder`/`welding-machine`, `fork-lift`/`forklift` 처럼 표기가 갈리면 같은 설비가 서로 다른 조건이 됩니다.
+
+| 값 | 설비 | 쓰는 매핑 |
+|---|---|---|
+| `aerial-work-platform` | 고소작업대 | `aerial-work-platform` |
+| `car-wash-machine` | 자동세차기 | `carwash-operation` |
+| `compactor` | 압축기 | `compactor-crusher-work` |
+| `conveyor` | 컨베이어 | `conveyor-operation` |
+| `crane` | 크레인 | `crane-lifting`, `tower-crane-assembly` |
+| `crusher` | 파쇄기·분쇄기 | `compactor-crusher-work` |
+| `excavator` | 굴착기 | `excavator-operation` |
+| `forklift` | 지게차 | `forklift-operation` |
+| `gas-cylinder` | 가스용기 | `gas-welding` |
+| `grinder` | 연삭기 | `grinder-work` |
+| `industrial-robot` | 산업용 로봇 | `industrial-robot-work` |
+| `lift` | 리프트(양중기) | `hoist-lift-operation` |
+| `pile-driver` | 항타기·항발기 | `pile-driver-work` |
+| `press` | 프레스·전단기 | `press-operation` |
+| `pressure-washer` | 고압세척기 | `carwash-operation` |
+| `tower-crane` | 타워크레인 | `tower-crane-assembly` |
+| `welding-machine` | 용접기 | `welding-cutting`, `confined-space-welding` |
+
+표기 규칙은 지금 있는 값에서 읽히는 대로입니다.
+
+- **영문 소문자 kebab-case 단수형**, 설비의 일반 명칭 (`forklift`, `industrial-robot`). 상표·모델명·한글은 쓰지 않습니다
+- **설비 하나에 값 하나.** 한 매핑이 설비 둘을 다루면 둘 다 적습니다 (`compactor-crusher-work` → `[compactor, crusher]`)
+- 새 값을 추가하면 **같은 PR에서 이 표에 한 줄을 더합니다**
+
+`substances`는 지금 `asbestos` 하나뿐입니다(`asbestos-removal`). 같은 규칙을 따릅니다.
+
+#### 매처가 `equipment`를 쓰는 방식
+
+값을 적기 전에 그것이 실제로 무엇을 바꾸는지 알아야 합니다(`matcher.py`).
+
+1. **제외 필터** — 질의가 설비를 주고 매핑에도 설비가 있을 때, **겹치는 값이 하나도 없으면** 그 매핑을 뺍니다. 문자열 완전일치이고 상하위 관계는 모릅니다(`tower-crane`은 `crane`이 아닙니다). 어느 한쪽이 비어 있으면 제외하지 않습니다 — 모르는 것은 제약이 아닙니다
+2. **조건 특이도** — 순위의 세 번째 기준입니다. `equipment` 값 **하나마다 +1** 입니다. 키워드 점수가 같으면 설비를 더 많이 적은 매핑이 위로 옵니다
+
+지금 실제로 작동하는 것은 **2번뿐**입니다. `slm search`·REST API·MCP·웹 어느 쪽도 질의에 설비를 받지 않아 1번은 테스트에서만 실행됩니다. 즉 **`equipment`에 값을 하나 더 적는 것은 그 매핑의 동점 순위를 올리는 일**입니다. `tower-crane-assembly`가 `해체` 질의에서 구축물 해체를 밀어낸 것이 이 경로였습니다(`keyword_policy.yaml`의 `해체` 항목). 검색에 잡히게 하려는 목적이라면 `equipment`가 아니라 `keywords`에 적으세요 — 설비 값은 키워드 점수에 들어가지 않습니다.
+
+### 매핑의 단위 — 작업·설비가 기본, 업종은 예외 1건
+
+매핑 47건 중 46건은 **작업 또는 설비 하나**를 단위로 합니다(용접·용단, 지게차, 비계 조립). 위 1-2의 기준 — *조문이 같으면 매핑도 하나, 다르면 매핑도 다르다* — 이 이 단위를 전제로 합니다.
+
+**업종(사업장) 단위 매핑은 `carwash-operation`(세차장 작업) 하나입니다.** 특정 작업이 아니라 "세차장에서 일어나는 일 전체"를 묶었고, 그래서 조문 11건이 한 분야에 모이지 않습니다.
+
+| 분야 | 조문 |
+|---|---|
+| 기계 4 | 기준규칙 제87·88·89·92조 |
+| 전기 3 | 기준규칙 제302·304·316조 |
+| 화학 2 | 산업안전보건법 제114·115조 |
+| 전도 1 | 기준규칙 제3조 |
+| 보호구 1 | 기준규칙 제32조 |
+
+이 매핑이 지금 데이터에 들어 있는 모양이 곧 현행 관행입니다. 스키마에 업종을 나타내는 필드는 없고, 작업 매핑과 같은 틀에 담겨 있습니다.
+
+| 항목 | `carwash-operation`의 현재 모양 |
+|---|---|
+| `mapping_id` | `{업종}-operation`. 설비 매핑(`forklift-operation`, `press-operation`)과 **같은 접미사**라 이름만으로는 구별되지 않습니다 |
+| `category` | 하나만 고를 수 있어 조문이 가장 많은 분야(`machinery`)로 뒀습니다. `--category electrical` 로는 나오지 않습니다 |
+| `keywords` | 업종명과 그 업종의 고유 표현(`세차장`, `세차`, `고압세척`, `세차기`, `습윤장소`) |
+| `equipment` | 그 업종의 대표 설비 2종 → 조건 특이도 2 |
+| 조문 | 다른 매핑을 **참조하지 않고 복제**합니다. 11건 중 8건은 다른 작업 매핑에도 있습니다(제87·92조 → `machine-servicing`, 제302조 → `electrical-work`, 법 제114·115조 → `chemical-msds` …) |
+| `summary_ko` | 조문 원문이 아니라 **그 업종의 장면으로** 다시 씁니다("자동세차기의 회전 브러시·구동 체인", "물기 있는 세차장 바닥"). 업종 매핑이 작업 매핑에 더하는 것은 이것입니다 |
+
+업종 매핑에 대해 **정해진 것과 정해지지 않은 것**을 구분해 둡니다.
+
+- **있는 것**: 위 1건. 금지된 적은 없고, 그 뒤로 추가된 적도 없습니다. 사고속보 공백은 전부 작업·설비 매핑으로 메워 왔습니다
+- **정해지지 않은 것**: 업종 매핑의 명명 규칙, 여러 분야에 걸친 조문을 `category` 하나로 표현하는 방법, 업종 → 작업 매핑 참조 구조. [#28](https://github.com/acceptha/safety-law-mapper/issues/28)의 열린 질문입니다
+
+그래서 새 업종 매핑은 **PR 전에 이슈로 먼저 논의**해 주세요. 작업·설비 단위로 쪼갤 수 있다면(세차장의 누전차단기 → 전기작업) 그쪽이 기존 기준에 맞습니다.
 
 ## 주의 — 키워드는 **그 작업을 구별해 주는 말**만 넣습니다
 
