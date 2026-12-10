@@ -15,10 +15,18 @@ applicable_laws:
         article_title: 작업환경측정
         obligation_type: measurement
         obligation_subject: employer
-        summary_ko: 소음 등 유해인자에 노출되는 작업장에 대해 자격자에 의한 작업환경측정 실시
+        summary_ko: 소음에 노출되는 근로자가 있는 작업장에 대해 자격자에 의한 작업환경측정 실시 — 시행규칙 별표 21의 측정 대상은 '8시간 시간가중평균 80dB 이상의 소음'(소음작업 기준 85dB보다 낮음)
         valid_from: "2020-01-16"
         valid_until: null
         source_url: https://www.law.go.kr/법령/산업안전보건법/제125조
+      - article_ref: 제130조
+        article_title: 특수건강진단 등
+        obligation_type: general
+        obligation_subject: employer
+        summary_ko: 소음작업·강렬한 소음작업·충격소음작업에서 발생하는 소음에 노출되는 업무에 종사하는 근로자에 대해 특수건강진단기관에서 특수건강진단 실시, 배치 예정 근로자는 배치전건강진단 실시 — 시행규칙 별표 22의 물리적 인자(소음·진동·방사선·고기압·저기압·유해광선)에 해당하며, 고열·한랭은 들어 있지 않음
+        valid_from: "2020-01-16"
+        valid_until: null
+        source_url: https://www.law.go.kr/법령/산업안전보건법/제130조
   - law_id: osh-rule
     articles:
       - article_ref: 제512조
@@ -37,6 +45,22 @@ applicable_laws:
         valid_from: "2011-07-06"
         valid_until: null
         source_url: https://www.law.go.kr/법령/산업안전보건기준에관한규칙/제513조
+      - article_ref: 제514조
+        article_title: 소음수준의 주지 등
+        obligation_type: education
+        obligation_subject: employer
+        summary_ko: 소음작업·강렬한 소음작업·충격소음작업 근로자에게 해당 작업장소의 소음 수준, 인체에 미치는 영향과 증상, 보호구의 선정과 착용방법, 그 밖에 건강장해 방지에 필요한 사항을 알림
+        valid_from: "2011-07-06"
+        valid_until: null
+        source_url: https://www.law.go.kr/법령/산업안전보건기준에관한규칙/제514조
+      - article_ref: 제515조
+        article_title: 난청발생에 따른 조치
+        obligation_type: general
+        obligation_subject: employer
+        summary_ko: 소음으로 소음성 난청 등 건강장해가 발생하였거나 발생할 우려가 있는 경우 해당 작업장의 발생 원인 조사, 청력손실 감소·재발 방지 대책 마련과 이행 여부 확인, 작업전환 등 의사의 소견에 따른 조치
+        valid_from: "2011-07-06"
+        valid_until: null
+        source_url: https://www.law.go.kr/법령/산업안전보건기준에관한규칙/제515조
       - article_ref: 제516조
         article_title: 청력보호구의 지급 등
         obligation_type: provision
@@ -56,5 +80,5 @@ applicable_laws:
 references:
   - title: KOSHA 소음성난청 예방 자료
     url: https://www.kosha.or.kr/kosha/data/guidance.do
-last_verified: "2026-08-27"
+last_verified: "2026-12-10"
 verified_by: acceptha

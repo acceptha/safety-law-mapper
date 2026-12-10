@@ -298,19 +298,45 @@
     - { mapping_id: noise-work, law_id: osh-rule, article_ref: 제516조 }
     - { mapping_id: noise-work, law_id: osh-act, article_ref: 제125조 }
     - { mapping_id: noise-work, law_id: osh-rule, article_ref: 제513조 }
+    - { mapping_id: noise-work, law_id: osh-rule, article_ref: 제514조 }
+    - { mapping_id: noise-work, law_id: osh-rule, article_ref: 제515조 }
+    - { mapping_id: noise-work, law_id: osh-act, article_ref: 제130조 }
 - name: heat-query
   query:
     keywords: [고열, 폭염]
   must_include_mappings: [hot-environment-work]
+  must_exclude_mappings: [cold-environment-work]
   top_mapping: hot-environment-work
   must_include_articles:
     - { mapping_id: hot-environment-work, law_id: osh-rule, article_ref: 제560조 }
     - { mapping_id: hot-environment-work, law_id: osh-rule, article_ref: 제559조 }
     - { mapping_id: hot-environment-work, law_id: osh-rule, article_ref: 제567조 }
+    - { mapping_id: hot-environment-work, law_id: osh-act, article_ref: 제125조 }
+- name: cold-query
+  query:
+    keywords: [한랭]
+  must_include_mappings: [cold-environment-work]
+  must_exclude_mappings: [hot-environment-work]
+  top_mapping: cold-environment-work
+  must_include_articles:
+    - { mapping_id: cold-environment-work, law_id: osh-rule, article_ref: 제563조 }
+    - { mapping_id: cold-environment-work, law_id: osh-rule, article_ref: 제559조 }
+    - { mapping_id: cold-environment-work, law_id: osh-rule, article_ref: 제572조 }
+    - { mapping_id: cold-environment-work, law_id: osh-rule, article_ref: 제569조 }
+- name: cold-freezer-by-name
+  query:
+    keywords: [냉동고]
+  must_include_mappings: [cold-environment-work]
+  top_mapping: cold-environment-work
+- name: cold-illness-query
+  query:
+    keywords: [저체온증, 방한복]
+  must_include_mappings: [cold-environment-work]
+  top_mapping: cold-environment-work
 - name: category-physical-hazard
   query:
     category: physical-hazard
-  must_include_mappings: [noise-work, hot-environment-work]
+  must_include_mappings: [noise-work, hot-environment-work, cold-environment-work]
 - name: carwash-query
   query:
     keywords: [세차장]

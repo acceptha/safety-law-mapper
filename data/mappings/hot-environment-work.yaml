@@ -1,21 +1,31 @@
 mapping_id: hot-environment-work
 work_type:
-  name_ko: 고열·한랭·다습 작업 (폭염 포함)
+  name_ko: 고열·다습 작업 (폭염 포함)
   category: physical-hazard
-  keywords: [고열, 폭염, 한랭, 다습, 온열질환, 열사병, 체감온도]
+  keywords: [고열, 폭염, 다습, 온열질환, 열사병, 체감온도]
 conditions:
   min_employees: null
   max_employees: null
   substances: []
   equipment: []
 applicable_laws:
+  - law_id: osh-act
+    articles:
+      - article_ref: 제125조
+        article_title: 작업환경측정
+        obligation_type: measurement
+        obligation_subject: employer
+        summary_ko: 고열에 노출되는 근로자가 있는 작업장에 대해 자격자에 의한 작업환경측정 실시 — 시행규칙 별표 21의 측정 대상 물리적 인자는 '8시간 시간가중평균 80dB 이상의 소음'과 '안전보건규칙 제558조에 따른 고열' 2종이며, 한랭·다습은 들어 있지 않음(폭염은 제558조에서 고열과 따로 정의됨)
+        valid_from: "2020-01-16"
+        valid_until: null
+        source_url: https://www.law.go.kr/법령/산업안전보건법/제125조
   - law_id: osh-rule
     articles:
       - article_ref: 제559조
         article_title: 고열작업 등
         obligation_type: general
         obligation_subject: null
-        summary_ko: 적용 기준 정의 — 고열작업(용광로 제련·용해·가열·소성 등 장소), 한랭·다습작업, 폭염작업(체감온도 31도 이상 작업장소에서의 장시간 작업, 2025년 신설)
+        summary_ko: 적용 기준 정의 — 고열작업(용광로 제련·용해·가열·소성 등 장소), 다습작업(다량의 증기를 쓰는 염색·세척·도금 등 장소), 폭염작업(체감온도 31도 이상 작업장소에서의 장시간 작업, 2025년 신설)
         valid_from: "2025-07-17"
         valid_until: null
         source_url: https://www.law.go.kr/법령/산업안전보건기준에관한규칙/제559조
@@ -47,12 +57,12 @@ applicable_laws:
         article_title: 소금과 음료수 등의 비치
         obligation_type: provision
         obligation_subject: employer
-        summary_ko: 작업 중 땀을 많이 흘리게 되는 장소(고열·폭염작업 등)에 소금·깨끗한 음료수 등을 충분히 비치 — 한랭작업에는 적용되지 않음
+        summary_ko: 작업 중 땀을 많이 흘리게 되는 장소(고열·폭염작업 등)에 소금·깨끗한 음료수 등을 충분히 섭취할 수 있도록 비치
         valid_from: "2025-07-17"
         valid_until: null
         source_url: https://www.law.go.kr/법령/산업안전보건기준에관한규칙/제571조
 references:
   - title: KOSHA 온열질환 예방 자료
     url: https://www.kosha.or.kr/kosha/data/guidanceH.do
-last_verified: "2026-08-27"
+last_verified: "2026-12-10"
 verified_by: acceptha
