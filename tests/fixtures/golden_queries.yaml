@@ -1,5 +1,13 @@
 # Golden query fixtures: regression contract for the matcher.
 # Each case: query -> mappings that MUST appear, articles that MUST be included.
+#
+#   must_include_mappings  결과에 반드시 있어야 하는 매핑
+#   must_exclude_mappings  결과에 있으면 안 되는 매핑 (닮았지만 다른 작업)
+#   top_mapping            1위여야 하는 매핑
+#   must_include_articles  그 질의의 *결과에 나온* 매핑이 담고 있어야 하는 조문.
+#                          mapping_id가 결과에 없으면 조문이 데이터에 있어도 실패한다.
+#
+# 같은 키를 한 케이스에 두 번 쓰거나 위에 없는 키를 쓰면 테스트가 실패한다.
 - name: confined-space-welding-query
   query:
     keywords: [밀폐공간, 용접]
@@ -31,6 +39,8 @@
   query:
     keywords: [지게차]
   must_include_mappings: [forklift-operation]
+  # 같은 차량계지만 다른 절: 화물자동차(제187조)·건설기계(제200조)가 섞이면 안 된다.
+  must_exclude_mappings: [cargo-vehicle-work, construction-vehicle-work]
   top_mapping: forklift-operation
   must_include_articles:
     - { mapping_id: forklift-operation, law_id: osh-rule, article_ref: 제180조 }
@@ -59,6 +69,8 @@
   query:
     keywords: [추락]
   must_include_mappings: [work-at-height]
+  # 일반어 소유권(§7.7): 장비·장소별 매핑은 '추락'을 갖지 않는다.
+  must_exclude_mappings: [aerial-work-platform, ladder-work, roof-work]
   top_mapping: work-at-height
   must_include_articles:
     - { mapping_id: work-at-height, law_id: osh-rule, article_ref: 제42조 }
@@ -165,6 +177,8 @@
   query:
     keywords: [가스용접]
   must_include_mappings: [gas-welding, welding-cutting]
+  # 조합 매핑은 밀폐공간이 질의에 있을 때만 나온다 (§7.1).
+  must_exclude_mappings: [confined-space-welding]
   top_mapping: gas-welding
   must_include_articles:
     - { mapping_id: gas-welding, law_id: osh-rule, article_ref: 제234조 }
@@ -187,6 +201,10 @@
   query:
     keywords: [타워크레인, 설치]
   must_include_mappings: [tower-crane-assembly, crane-lifting]
+  # '포크레인' 키워드를 가진 굴착기 매핑이 크레인 질의에 섞이면 안 된다.
+  # 맨 '크레인' 질의는 아직 부분일치로 굴착기가 나온다 (#20) — 고쳐지면
+  # crane-generic-keyword에도 같은 배제를 건다.
+  must_exclude_mappings: [excavator-operation]
   top_mapping: tower-crane-assembly
   must_include_articles:
     - { mapping_id: tower-crane-assembly, law_id: osh-act, article_ref: 제82조 }
@@ -287,6 +305,7 @@
   query:
     keywords: [정화조]
   must_include_mappings: [confined-space-work]
+  must_exclude_mappings: [confined-space-welding]
   top_mapping: confined-space-work
   must_include_articles:
     - { mapping_id: confined-space-work, law_id: osh-rule, article_ref: 제619조 }
@@ -302,6 +321,9 @@
   query:
     keywords: [잠수]
   must_include_mappings: [diving-work]
+  # '산소'를 gas-welding이 독점하던 때 잠수 익사가 가스용접으로 갔다
+  # (keyword_policy.yaml generic_terms).
+  must_exclude_mappings: [gas-welding, confined-space-work]
   top_mapping: diving-work
   must_include_articles:
     - { mapping_id: diving-work, law_id: osh-rule, article_ref: 제545조 }
@@ -439,6 +461,7 @@
   query:
     keywords: [달비계]
   must_include_mappings: [suspended-scaffold-work]
+  must_exclude_mappings: [mobile-scaffold-work]
   top_mapping: suspended-scaffold-work
   must_include_articles:
     - { mapping_id: suspended-scaffold-work, law_id: osh-rule, article_ref: 제63조 }
@@ -452,6 +475,7 @@
   query:
     keywords: [이동식비계]
   must_include_mappings: [mobile-scaffold-work]
+  must_exclude_mappings: [suspended-scaffold-work]
   top_mapping: mobile-scaffold-work
   must_include_articles:
     - { mapping_id: mobile-scaffold-work, law_id: osh-rule, article_ref: 제68조 }
@@ -460,6 +484,9 @@
     keywords: [둥근톱]
   must_include_mappings: [woodworking-machine-work]
   top_mapping: woodworking-machine-work
+  must_include_articles:
+    - { mapping_id: woodworking-machine-work, law_id: osh-rule, article_ref: 제105조 }
+    - { mapping_id: woodworking-machine-work, law_id: osh-rule, article_ref: 제106조 }
 - name: rigging-gear-query
   query:
     keywords: [줄걸이]
@@ -487,13 +514,12 @@
   top_mapping: material-toppling-prevention
   must_include_articles:
     - { mapping_id: material-toppling-prevention, law_id: osh-rule, article_ref: 제3조 }
-  must_include_articles:
-    - { mapping_id: woodworking-machine-work, law_id: osh-rule, article_ref: 제105조 }
-    - { mapping_id: woodworking-machine-work, law_id: osh-rule, article_ref: 제106조 }
 - name: demolition-not-asbestos
   query:
     keywords: [철거]
   must_include_mappings: [demolition-work]
+  # 일반어 소유권(§7.1): 석면 해체·타워크레인 해체·비계 해체는 '철거'로 나오지 않는다.
+  must_exclude_mappings: [asbestos-removal, tower-crane-assembly, scaffold-assembly]
   top_mapping: demolition-work
 - name: edge-fall-query
   query:
@@ -501,3 +527,17 @@
   must_include_mappings: [work-at-height]
   must_include_articles:
     - { mapping_id: work-at-height, law_id: osh-rule, article_ref: 제43조 }
+- name: hot-work-where-hazardous-materials-are
+  query:
+    keywords: [용접, 위험물]
+  must_include_mappings: [welding-cutting, hazardous-chemicals-work]
+  must_include_articles:
+    - { mapping_id: welding-cutting, law_id: osh-rule, article_ref: 제239조 }
+    - { mapping_id: hazardous-chemicals-work, law_id: osh-rule, article_ref: 제239조 }
+- name: gas-welding-hazardous-place
+  query:
+    keywords: [가스용접]
+  top_mapping: gas-welding
+  must_include_articles:
+    - { mapping_id: gas-welding, law_id: osh-rule, article_ref: 제239조 }
+    - { mapping_id: gas-welding, law_id: osh-rule, article_ref: 제240조 }
