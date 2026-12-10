@@ -16,6 +16,7 @@
   must_include_articles:
     - { mapping_id: confined-space-welding, law_id: osh-rule, article_ref: 제619조 }
     - { mapping_id: confined-space-welding, law_id: osh-rule, article_ref: 제241조의2 }
+    - { mapping_id: confined-space-welding, law_id: osh-rule, article_ref: 제619조의2 }
 - name: confined-space-only
   query:
     keywords: [밀폐공간]
@@ -315,6 +316,7 @@
     - { mapping_id: hot-environment-work, law_id: osh-rule, article_ref: 제561조 }
     - { mapping_id: hot-environment-work, law_id: osh-rule, article_ref: 제562조 }
     - { mapping_id: hot-environment-work, law_id: osh-rule, article_ref: 제572조 }
+    - { mapping_id: hot-environment-work, law_id: osh-rule, article_ref: 제569조 }
 - name: cold-query
   query:
     keywords: [한랭]

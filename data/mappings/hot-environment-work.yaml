@@ -49,8 +49,8 @@ applicable_laws:
         article_title: 고열·폭염장해 예방 조치
         obligation_type: general
         obligation_subject: employer
-        summary_ko: 고열작업은 새로 배치한 근로자가 고열에 순응할 때까지 작업시간을 매일 단계적으로 늘리고, 온도계 등을 작업장소에 상시 갖추어 두고, 건강장해 증상·예방조치·응급조치 요령을 작업 전에 알릴 것. 폭염작업은 온·습도계 등을 상시 갖추어 두고, 같은 사항을 작업 전에 알리고, 체감온도와 조치사항을 일자별로 기록해 해당 연도 12월 31일까지 보관할 것. 고열·폭염작업으로 열사병 등 건강장해가 발생했거나 의심되면 지체 없이 관할 소방관서(119구급대 포함)에 직접 신고하거나 근로자가 신고하게 하는 등 필요한 조치 (이 조는 2025-07-17 전문개정으로 폭염작업 조치와 소방관서 신고가 들어왔고, 2025-12-01 제3항 개정은 소방관서 괄호에 '이하 같다'를 더한 자구 정리라 의무 내용은 2025-07-17 시행 이후 그대로임)
-        valid_from: "2025-12-01"
+        summary_ko: 고열작업은 새로 배치한 근로자가 고열에 순응할 때까지 작업시간을 매일 단계적으로 늘리고, 온도계 등을 작업장소에 상시 갖추어 두고, 건강장해 증상·예방조치·응급조치 요령을 작업 전에 알릴 것. 폭염작업은 온·습도계 등을 상시 갖추어 두고, 같은 사항을 작업 전에 알리고, 체감온도와 조치사항을 일자별로 기록해 해당 연도 12월 31일까지 보관할 것. 고열·폭염작업으로 열사병 등 건강장해가 발생했거나 의심되면 지체 없이 관할 소방관서(119구급대 포함)에 직접 신고하거나 근로자가 신고하게 하는 등 필요한 조치
+        valid_from: "2025-07-17"
         valid_until: null
         source_url: https://www.law.go.kr/법령/산업안전보건기준에관한규칙/제562조
       - article_ref: 제566조
@@ -69,6 +69,14 @@ applicable_laws:
         valid_from: "2017-12-28"
         valid_until: null
         source_url: https://www.law.go.kr/법령/산업안전보건기준에관한규칙/제567조
+      - article_ref: 제569조
+        article_title: 출입의 금지
+        obligation_type: general
+        obligation_subject: employer
+        summary_ko: 다량의 고열물체를 취급하는 장소나 매우 뜨거운 장소에 관계 근로자가 아닌 사람의 출입을 금지하고 그 내용을 보기 쉬운 장소에 게시 (근로자도 허락 없이 출입 금지)
+        valid_from: "2011-07-06"
+        valid_until: null
+        source_url: https://www.law.go.kr/법령/산업안전보건기준에관한규칙/제569조
       - article_ref: 제571조
         article_title: 소금과 음료수 등의 비치
         obligation_type: provision

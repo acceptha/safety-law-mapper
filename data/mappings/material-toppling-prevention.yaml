@@ -27,11 +27,11 @@ applicable_laws:
         obligation_type: general
         obligation_subject: employer
         summary_ko: 제3조제2항 단서의 '접근하지 못하도록 하는 조치'가 이 조의 방식이다. 해당 작업·장소에 울타리를 설치하는 등 관계 근로자가 아닌 사람의 출입을 금지할 것
-        valid_from: "2024-06-28"
+        valid_from: "2019-10-15"
         valid_until: null
         source_url: https://www.law.go.kr/법령/산업안전보건기준에관한규칙/제20조
 references:
   - title: KOSHA 중량물·자재 취급 안전 자료
     url: https://www.kosha.or.kr/kosha/data/industrialSafety.do
-last_verified: "2026-10-14"
+last_verified: "2026-12-10"
 verified_by: acceptha

@@ -33,7 +33,7 @@ applicable_laws:
         obligation_type: provision
         obligation_subject: employer
         summary_ko: 물체가 떨어지거나 날아올 위험이 있는 벌목작업에 안전모를 근로자 수 이상으로 지급하고 착용하도록 조치
-        valid_from: "2024-06-28"
+        valid_from: "2011-07-06"
         valid_until: null
         source_url: https://www.law.go.kr/법령/산업안전보건기준에관한규칙/제32조
 references:
@@ -41,5 +41,5 @@ references:
     url: https://www.kosha.or.kr/kosha/data/agriculture.do
   - title: KOSHA 사고속보 (벌도목에 맞음 재해 다발)
     url: https://portal.kosha.or.kr/business-apply-search/etc-biz/acc-invest-act/cont2
-last_verified: "2026-08-28"
+last_verified: "2026-12-10"
 verified_by: acceptha

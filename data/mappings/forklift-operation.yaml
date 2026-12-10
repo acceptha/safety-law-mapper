@@ -18,7 +18,7 @@ applicable_laws:
         obligation_type: general
         obligation_subject: employer
         summary_ko: 차량계 하역운반기계 사용 작업 시 사전조사 및 작업계획서 작성, 계획에 따라 작업 수행
-        valid_from: "2023-11-14"
+        valid_from: "2011-07-06"
         valid_until: null
         source_url: https://www.law.go.kr/법령/산업안전보건기준에관한규칙/제38조
       - article_ref: 제171조
@@ -82,7 +82,7 @@ applicable_laws:
         obligation_type: general
         obligation_subject: employer
         summary_ko: 제7항 — 차량계 하역운반기계(화물자동차는 제외)를 사용해 작업하는 경우 승차석이 아닌 위치에 근로자를 탑승시키지 말 것. 다만 추락 등의 위험을 방지하기 위한 조치를 한 경우는 예외. (이 조의 나머지 항은 크레인·리프트·곤돌라·컨베이어 등 다른 설비를 다룬다)
-        valid_from: "2024-06-28"
+        valid_from: "2011-07-06"
         valid_until: null
         source_url: https://www.law.go.kr/법령/산업안전보건기준에관한규칙/제86조
       - article_ref: 제99조
@@ -112,5 +112,5 @@ applicable_laws:
 references:
   - title: KOSHA 지게차 재해예방 자료
     url: https://www.kosha.or.kr/kosha/data/machineryEquipment.do
-last_verified: "2026-08-27"
+last_verified: "2026-12-10"
 verified_by: acceptha

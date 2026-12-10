@@ -15,8 +15,8 @@ applicable_laws:
         article_title: 고열작업 등
         obligation_type: general
         obligation_subject: null
-        summary_ko: 적용 기준 정의 — 한랭작업은 다량의 액체공기·드라이아이스 등을 취급하는 장소, 냉장고·제빙고·저빙고 또는 냉동고 등의 내부, 그 밖에 고용노동부장관이 인정하는 장소에서의 작업(제2항). 이 조는 2025-07-17 폭염작업(제4항) 신설로 개정됐고, 한랭작업 범위(제2항)는 2011-07-06 시행 이후 그대로임
-        valid_from: "2025-07-17"
+        summary_ko: 적용 기준 정의 — 한랭작업은 다량의 액체공기·드라이아이스 등을 취급하는 장소, 냉장고·제빙고·저빙고 또는 냉동고 등의 내부, 그 밖에 고용노동부장관이 인정하는 장소에서의 작업(제2항)
+        valid_from: "2011-07-06"
         valid_until: null
         source_url: https://www.law.go.kr/법령/산업안전보건기준에관한규칙/제559조
       - article_ref: 제560조
@@ -24,7 +24,7 @@ applicable_laws:
         obligation_type: provision
         obligation_subject: employer
         summary_ko: 실내 한랭작업에 냉난방 또는 통풍 등을 위한 적절한 온도·습도 조절장치 설치(설치가 매우 곤란하여 별도의 건강장해 방지 조치를 한 경우 예외). 냉방장치는 외부 대기온도보다 현저히 낮게 하지 않되, 작업 성질상 일정한 온도를 유지해야 하는 장소는 근로자 보온에 필요한 조치를 하는 경우 예외
-        valid_from: "2025-07-17"
+        valid_from: "2011-07-06"
         valid_until: null
         source_url: https://www.law.go.kr/법령/산업안전보건기준에관한규칙/제560조
       - article_ref: 제563조
@@ -48,7 +48,7 @@ applicable_laws:
         obligation_type: provision
         obligation_subject: employer
         summary_ko: 한랭작업 시 휴식시간에 이용할 수 있는 휴게시설을 갖추고, 한랭작업과 격리된 장소에 설치 (고열·다습작업과 공통 조문)
-        valid_from: "2017-12-28"
+        valid_from: "2011-07-06"
         valid_until: null
         source_url: https://www.law.go.kr/법령/산업안전보건기준에관한규칙/제567조
       - article_ref: 제569조

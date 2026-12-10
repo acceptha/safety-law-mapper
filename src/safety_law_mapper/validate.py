@@ -167,6 +167,8 @@ def validate_data(data_dir: Path | None = None, schema_dir: Path | None = None) 
         errors.extend(table.consistency_errors())
         amendment_tables[table.law_id] = table
 
+    # (mapping_id, article_ref, valid_from) — unchanged_since 기록의 짝을 찾는 데 쓴다.
+    recorded_dates: dict[str, set[tuple[str, str, str]]] = defaultdict(set)
     mapping_ids: set[str] = set()
     keyword_owners: dict[str, list[str]] = defaultdict(list)
     for path in iter_mapping_files(data_dir):
@@ -203,6 +205,7 @@ def validate_data(data_dir: Path | None = None, schema_dir: Path | None = None) 
                             )
                         ref = art.get("article_ref")
                         if table and vf and isinstance(ref, str):
+                            recorded_dates[fk].add((str(mapping_id), ref, str(vf)))
                             problem = table.problem(ref, str(vf))
                             if problem and not table.is_known_exception(
                                 str(mapping_id), ref, str(vf)
@@ -213,6 +216,9 @@ def validate_data(data_dir: Path | None = None, schema_dir: Path | None = None) 
         mn, mx = cond.get("min_employees"), cond.get("max_employees")
         if isinstance(mn, int) and isinstance(mx, int) and mn > mx:
             errors.append(f"{path.name}: min_employees {mn} > max_employees {mx}")
+
+    for law_id, table in amendment_tables.items():
+        errors.extend(table.unchanged_since_errors(recorded_dates[law_id]))
 
     warnings = _keyword_share_warnings(
         keyword_owners, load_shared_keyword_allowlist(data_dir)

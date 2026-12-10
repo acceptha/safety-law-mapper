@@ -35,7 +35,7 @@ applicable_laws:
         obligation_type: general
         obligation_subject: employer
         summary_ko: 차량계 건설기계를 사용하는 작업 시 지형·지반 상태 등을 사전조사하고 그 결과를 기록·보존하며, 조사 결과를 고려한 작업계획서를 작성해 계획에 따라 작업 수행
-        valid_from: "2023-11-14"
+        valid_from: "2011-07-06"
         valid_until: null
         source_url: https://www.law.go.kr/법령/산업안전보건기준에관한규칙/제38조
       - article_ref: 제98조
@@ -43,7 +43,7 @@ applicable_laws:
         obligation_type: general
         obligation_subject: employer
         summary_ko: 차량계 하역운반기계·차량계 건설기계(최대제한속도 시속 10km 이하 제외)를 사용하는 작업은 미리 작업장소의 지형·지반 상태에 적합한 제한속도를 정해 운전자가 준수하도록 할 것. 운전자는 그 제한속도를 초과해 운전해서는 안 됨
-        valid_from: "2023-11-14"
+        valid_from: "2011-07-06"
         valid_until: null
         source_url: https://www.law.go.kr/법령/산업안전보건기준에관한규칙/제98조
       - article_ref: 제99조
@@ -73,5 +73,5 @@ applicable_laws:
 references:
   - title: KOSHA 건설기계 안전작업 자료
     url: https://www.kosha.or.kr/kosha/data/construction.do
-last_verified: "2026-10-14"
+last_verified: "2026-12-10"
 verified_by: acceptha

@@ -24,7 +24,7 @@ applicable_laws:
         obligation_type: provision
         obligation_subject: employer
         summary_ko: 누전에 의한 감전 방지를 위해 금속제 외함·외피·철대 등에 접지
-        valid_from: "2021-11-19"
+        valid_from: "2011-07-06"
         valid_until: null
         source_url: https://www.law.go.kr/법령/산업안전보건기준에관한규칙/제302조
       - article_ref: 제304조
@@ -48,7 +48,7 @@ applicable_laws:
         obligation_type: provision
         obligation_subject: employer
         summary_ko: 절연용 보호구·방호구·활선작업용 기구를 사용목적에 적합한 것으로 사용
-        valid_from: "2021-05-28"
+        valid_from: "2011-07-06"
         valid_until: null
         source_url: https://www.law.go.kr/법령/산업안전보건기준에관한규칙/제323조
 references:

@@ -16,7 +16,7 @@ applicable_laws:
         obligation_type: provision
         obligation_subject: employer
         summary_ko: 프레스·전단기 작업 시 신체가 위험한계에 들어가지 않도록 덮개 설치 등 방호 조치
-        valid_from: "2024-06-28"
+        valid_from: "2011-07-06"
         valid_until: null
         source_url: https://www.law.go.kr/법령/산업안전보건기준에관한규칙/제103조
       - article_ref: 제104조
@@ -30,5 +30,5 @@ applicable_laws:
 references:
   - title: KOSHA 프레스 안전작업 자료
     url: https://www.kosha.or.kr/kosha/data/machineryEquipment.do
-last_verified: "2026-08-26"
+last_verified: "2026-12-10"
 verified_by: acceptha
