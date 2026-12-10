@@ -20,6 +20,7 @@ from safety_law_mapper.incidents import (
     parse_occurred_at,
     parse_region,
     parse_site_type,
+    tally,
     strip_html,
     write_incidents,
 )
@@ -217,6 +218,79 @@ def test_incident_without_keywords_never_guesses(dataset):
         fetched_at=FETCHED,
     )
     assert map_incident(inc, list(dataset.mappings.values())).is_gap
+
+
+def _bare(accident_type):
+    return Incident(
+        pst_no="X",
+        posted_at=datetime.date(2026, 1, 1),
+        source_url="https://portal.kosha.or.kr/x",
+        fetched_at=FETCHED,
+        accident_type=accident_type,
+    )
+
+
+def test_a_fall_with_no_work_signal_falls_back_to_fall_protection(dataset):
+    """'중심을 잃고 떨어짐'에는 작업도 장소도 없다. 그래도 사람이 떨어졌다는
+    사실 하나로 제42조의 영역이다. 키워드에서 온 결과가 아님은 표시해 둔다."""
+    m = map_incident(_bare(["떨어짐"]), list(dataset.mappings.values()))
+
+    assert [r.mapping.mapping_id for r in m.results] == ["work-at-height"]
+    assert m.fallback
+
+
+def test_the_fall_fallback_does_not_reach_other_accident_types(dataset):
+    """'떨어짐/깔림'은 물체가 떨어진 사고일 수 있다. 떨어짐 하나일 때만 건다."""
+    mappings = list(dataset.mappings.values())
+
+    assert map_incident(_bare(["깔림"]), mappings).is_gap
+    assert map_incident(_bare(["떨어짐", "깔림"]), mappings).is_gap
+
+
+def test_the_fall_fallback_never_displaces_a_keyword_match(
+    dataset, lexicon, mapping_keywords
+):
+    incident = _build(
+        {
+            "pstNo": "TESTFALLFORK00000001",
+            "pstNm": "[6/1, 경남 김해시] 지게차 위에 올라가 작업 중 떨어짐",
+            "pstCn": "2026. 6. 1 (월), 10:00경\n경남 김해시 소재 공장에서\n"
+            "지게차 위에 올라가 작업 중 떨어짐 (사망1명)",
+            "regYmd": "20260603",
+        },
+        lexicon,
+        mapping_keywords,
+    )
+
+    m = map_incident(incident, list(dataset.mappings.values()))
+
+    assert m.results[0].mapping.mapping_id == "forklift-operation"
+    assert not m.fallback
+
+
+def test_a_fallback_is_neither_mapped_nor_a_gap(dataset):
+    """폴백은 조문을 보여 주지만 매핑으로 세지 않는다. 커버리지에 섞으면
+    '렉시콘이 작업을 읽지 못한 추락'이 숫자에서 조용히 사라진다."""
+    mappings = list(dataset.mappings.values())
+    mapped = Incident(
+        pst_no="M",
+        posted_at=datetime.date(2026, 1, 1),
+        source_url="https://portal.kosha.or.kr/x",
+        fetched_at=FETCHED,
+        accident_type=["떨어짐"],
+        work_keywords=["이동식비계"],
+    )
+    matches = map_incidents([mapped, _bare(["떨어짐"]), _bare(["깔림"])], mappings)
+
+    assert [m.is_mapped for m in matches] == [True, False, False]
+    assert [m.fallback for m in matches] == [False, True, False]
+    assert [m.is_gap for m in matches] == [False, False, True]
+    # 공백을 찾는 쪽이 보는 것: 폴백도 기여 대상이다.
+    assert [m.needs_lexicon for m in matches] == [False, True, True]
+
+    counts = tally(matches)
+    assert (counts.mapped, counts.fallback, counts.unmapped, counts.total) == (1, 1, 1, 3)
+    assert coverage(matches) == (1, 3)
 
 
 def test_store_title_can_be_omitted(posts, lexicon, mapping_keywords):

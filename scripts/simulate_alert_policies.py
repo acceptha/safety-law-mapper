@@ -9,11 +9,14 @@ KST 에 돌므로 게시 다음 날 아침에 손에 들어온다고 보고, 각
 
 - **빈도** 주당 몇 번 울리나. 많으면 읽지 않게 된다
 - **최악 지연** 게시 후 며칠 만에 알리나. 길면 알림이 늦어 쓸모가 준다
-- **유효** 그 알림에 손이 필요한 것(미매핑)이 하나라도 들었나
+- **유효** 그 알림에 손이 필요한 것(미매핑·폴백)이 하나라도 들었나
 
 유효 비율은 공백 알림(`report_new_gaps.py`)과 비교하기 위한 것이지, 요약
 알림이 올려야 할 값은 아니다. 요약은 '무슨 일이 있었나'를 전하는 쪽이고
 손이 필요한 날은 공백 알림이 따로 맡는다.
+
+폴백(작업 신호 없이 일반 추락 조문만 받은 떨어짐)도 손이 필요한 쪽에 넣는다.
+공백 알림이 폴백에도 울리므로, 빼고 재면 실제보다 조용하게 나온다.
 
 미매핑 여부는 **현재 매핑**으로 판정한다. 과거를 재현하려는 게 아니라
 "지금 커버리지에서 앞으로 얼마나 울릴 것인가"를 묻는 것이기 때문이다.
@@ -83,11 +86,9 @@ def describe(label: str, sends: list[dict], weeks: float) -> str:
 def main() -> int:
     dataset = load_dataset()
     incidents = load_incidents()
-    gap_ids = {
-        m.incident.pst_no
-        for m in map_incidents(incidents, list(dataset.mappings.values()))
-        if m.is_gap
-    }
+    matches = map_incidents(incidents, list(dataset.mappings.values()))
+    gap_ids = {m.incident.pst_no for m in matches if m.needs_lexicon}
+    fallbacks = sum(1 for m in matches if m.fallback)
 
     by_day: dict[datetime.date, list[Incident]] = defaultdict(list)
     for incident in incidents:
@@ -101,7 +102,10 @@ def main() -> int:
     calendar = [days[0] + datetime.timedelta(days=k) for k in range(span + 2)]
 
     print(f"기간 {days[0]} ~ {days[-1]} ({span}일 = {weeks:.1f}주)")
-    print(f"사고 {len(incidents)}건 / 미매핑 {len(gap_ids)}건")
+    print(
+        f"사고 {len(incidents)}건 / 미매핑 {len(gap_ids) - fallbacks}건"
+        f" / 일반 추락 폴백 {fallbacks}건"
+    )
     sizes = Counter(len(v) for v in by_day.values())
     print(
         f"게시가 있던 날 {len(days)}일 (하루 중앙값 "
