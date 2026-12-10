@@ -93,6 +93,18 @@
   top_mapping: electrical-work
   must_include_articles:
     - { mapping_id: electrical-work, law_id: osh-rule, article_ref: 제319조 }
+    - { mapping_id: electrical-work, law_id: osh-rule, article_ref: 제304조 }
+# 제304조는 세차장 매핑에만 있어 `누전차단기` 검색이 빈 결과였다 (#29).
+# 세차장은 이 말을 키워드로 갖지 않는다 — 일반 답은 전기작업이다.
+- name: earth-leakage-breaker-query
+  query:
+    keywords: [누전차단기]
+  must_include_mappings: [electrical-work]
+  must_exclude_mappings: [carwash-operation]
+  top_mapping: electrical-work
+  must_include_articles:
+    - { mapping_id: electrical-work, law_id: osh-rule, article_ref: 제304조 }
+    - { mapping_id: electrical-work, law_id: osh-rule, article_ref: 제302조 }
 - name: scaffold-query
   query:
     keywords: [비계]
@@ -140,6 +152,7 @@
   must_include_mappings: [hazardous-chemicals-work]
   must_include_articles:
     - { mapping_id: hazardous-chemicals-work, law_id: osh-rule, article_ref: 제225조 }
+    - { mapping_id: hazardous-chemicals-work, law_id: osh-act, article_ref: 제114조 }
 - name: demolition-query
   query:
     keywords: [해체]
@@ -200,8 +213,7 @@
     keywords: [타워크레인, 설치]
   must_include_mappings: [tower-crane-assembly, crane-lifting]
   # '포크레인' 키워드를 가진 굴착기 매핑이 크레인 질의에 섞이면 안 된다.
-  # 맨 '크레인' 질의는 아직 부분일치로 굴착기가 나온다 (#20) — 고쳐지면
-  # crane-generic-keyword에도 같은 배제를 건다.
+  # 맨 '크레인' 질의의 같은 배제는 crane-generic-keyword가 건다 (#20).
   must_exclude_mappings: [excavator-operation]
   top_mapping: tower-crane-assembly
   must_include_articles:
@@ -216,6 +228,7 @@
   must_include_articles:
     - { mapping_id: painting-work, law_id: osh-rule, article_ref: 제422조 }
     - { mapping_id: painting-work, law_id: osh-act, article_ref: 제114조 }
+    - { mapping_id: painting-work, law_id: osh-act, article_ref: 제115조 }
 - name: asbestos-query
   query:
     keywords: [석면]
@@ -241,7 +254,40 @@
 - name: crane-generic-keyword
   query:
     keywords: [크레인]
+  # '타워크레인'은 크레인이라 부분일치로 남고, '포크레인'은 굴착기라 빠진다 (#20).
   must_include_mappings: [crane-lifting, tower-crane-assembly]
+  must_exclude_mappings: [excavator-operation]
+  top_mapping: crane-lifting
+- name: poclain-is-not-a-crane-or-a-fork
+  query:
+    keywords: [포크레인]
+  must_include_mappings: [excavator-operation]
+  must_exclude_mappings: [crane-lifting, tower-crane-assembly, forklift-operation]
+  top_mapping: excavator-operation
+- name: fork-is-not-poclain
+  query:
+    keywords: [포크]
+  must_include_mappings: [forklift-operation]
+  must_exclude_mappings: [excavator-operation]
+  top_mapping: forklift-operation
+- name: lathe-is-not-protective-shelf
+  query:
+    keywords: [선반]
+  must_include_mappings: [machine-servicing]
+  # 공작기계 선반(lathe)과 방호선반(shelf)은 글자만 같다 (#20).
+  must_exclude_mappings: [falling-object-protection]
+  top_mapping: machine-servicing
+- name: protective-shelf-is-not-lathe
+  query:
+    keywords: [방호선반]
+  must_include_mappings: [falling-object-protection]
+  must_exclude_mappings: [machine-servicing]
+  top_mapping: falling-object-protection
+- name: suspended-load-is-not-falling-object
+  query:
+    keywords: [하물]
+  must_include_mappings: [crane-lifting]
+  must_exclude_mappings: [falling-object-protection]
   top_mapping: crane-lifting
 - name: noise-query
   query:
@@ -252,19 +298,45 @@
     - { mapping_id: noise-work, law_id: osh-rule, article_ref: 제516조 }
     - { mapping_id: noise-work, law_id: osh-act, article_ref: 제125조 }
     - { mapping_id: noise-work, law_id: osh-rule, article_ref: 제513조 }
+    - { mapping_id: noise-work, law_id: osh-rule, article_ref: 제514조 }
+    - { mapping_id: noise-work, law_id: osh-rule, article_ref: 제515조 }
+    - { mapping_id: noise-work, law_id: osh-act, article_ref: 제130조 }
 - name: heat-query
   query:
     keywords: [고열, 폭염]
   must_include_mappings: [hot-environment-work]
+  must_exclude_mappings: [cold-environment-work]
   top_mapping: hot-environment-work
   must_include_articles:
     - { mapping_id: hot-environment-work, law_id: osh-rule, article_ref: 제560조 }
     - { mapping_id: hot-environment-work, law_id: osh-rule, article_ref: 제559조 }
     - { mapping_id: hot-environment-work, law_id: osh-rule, article_ref: 제567조 }
+    - { mapping_id: hot-environment-work, law_id: osh-act, article_ref: 제125조 }
+- name: cold-query
+  query:
+    keywords: [한랭]
+  must_include_mappings: [cold-environment-work]
+  must_exclude_mappings: [hot-environment-work]
+  top_mapping: cold-environment-work
+  must_include_articles:
+    - { mapping_id: cold-environment-work, law_id: osh-rule, article_ref: 제563조 }
+    - { mapping_id: cold-environment-work, law_id: osh-rule, article_ref: 제559조 }
+    - { mapping_id: cold-environment-work, law_id: osh-rule, article_ref: 제572조 }
+    - { mapping_id: cold-environment-work, law_id: osh-rule, article_ref: 제569조 }
+- name: cold-freezer-by-name
+  query:
+    keywords: [냉동고]
+  must_include_mappings: [cold-environment-work]
+  top_mapping: cold-environment-work
+- name: cold-illness-query
+  query:
+    keywords: [저체온증, 방한복]
+  must_include_mappings: [cold-environment-work]
+  top_mapping: cold-environment-work
 - name: category-physical-hazard
   query:
     category: physical-hazard
-  must_include_mappings: [noise-work, hot-environment-work]
+  must_include_mappings: [noise-work, hot-environment-work, cold-environment-work]
 - name: carwash-query
   query:
     keywords: [세차장]
@@ -441,6 +513,8 @@
   query:
     keywords: [낙하물]
   must_include_mappings: [falling-object-protection]
+  # 크레인의 키워드 '하물'은 '낙하물'의 부분 문자열일 뿐이다 (#20).
+  must_exclude_mappings: [crane-lifting]
   top_mapping: falling-object-protection
   must_include_articles:
     - { mapping_id: falling-object-protection, law_id: osh-rule, article_ref: 제14조 }
@@ -449,6 +523,7 @@
   query:
     keywords: [낙하물 방지망]
   must_include_mappings: [falling-object-protection]
+  must_exclude_mappings: [crane-lifting]
   top_mapping: falling-object-protection
 - name: category-falling-object
   query:
