@@ -25,12 +25,12 @@ applicable_laws:
         article_title: 물질안전보건자료의 게시 및 교육
         obligation_type: education
         obligation_subject: employer
-        summary_ko: MSDS 대상물질에 해당하는 위험물질 취급 시 물질안전보건자료 게시·교육
-        valid_from: "2020-01-16"
+        summary_ko: MSDS 대상물질에 해당하는 위험물질 취급 시 물질안전보건자료 게시·비치, 취급 작업공정별 관리요령 게시 및 근로자 교육
+        valid_from: "2021-01-16"
         valid_until: null
         source_url: https://www.law.go.kr/법령/산업안전보건법/제114조
 references:
   - title: 안전보건공단 화학안전 자료
     url: https://www.kosha.or.kr/kosha/data/chemicalSafety.do
-last_verified: "2026-08-26"
+last_verified: "2026-12-10"
 verified_by: acceptha

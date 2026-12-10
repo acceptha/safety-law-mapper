@@ -27,6 +27,14 @@ applicable_laws:
         valid_from: "2021-11-19"
         valid_until: null
         source_url: https://www.law.go.kr/법령/산업안전보건기준에관한규칙/제302조
+      - article_ref: 제304조
+        article_title: 누전차단기에 의한 감전방지
+        obligation_type: provision
+        obligation_subject: employer
+        summary_ko: 대지전압 150볼트 초과 이동형·휴대형, 습윤장소의 저압용, 철판·철골 위 등 도전성 높은 장소나 임시배선 전로의 이동형·휴대형 전기기계·기구에 감전방지용 누전차단기 설치, 사용 전 작동상태 점검 및 이상 시 즉시 보수·교환
+        valid_from: "2021-11-19"
+        valid_until: null
+        source_url: https://www.law.go.kr/법령/산업안전보건기준에관한규칙/제304조
       - article_ref: 제319조
         article_title: 정전전로에서의 전기작업
         obligation_type: general
@@ -46,5 +54,5 @@ applicable_laws:
 references:
   - title: KOSHA 전기재해 예방자료
     url: https://www.kosha.or.kr/kosha/data/electricity.do
-last_verified: "2026-08-26"
+last_verified: "2026-12-10"
 verified_by: acceptha

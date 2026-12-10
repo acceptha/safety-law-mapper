@@ -81,6 +81,7 @@
   top_mapping: electrical-work
   must_include_articles:
     - { mapping_id: electrical-work, law_id: osh-rule, article_ref: 제319조 }
+    - { mapping_id: electrical-work, law_id: osh-rule, article_ref: 제304조 }
 - name: scaffold-query
   query:
     keywords: [비계]
@@ -128,6 +129,7 @@
   must_include_mappings: [hazardous-chemicals-work]
   must_include_articles:
     - { mapping_id: hazardous-chemicals-work, law_id: osh-rule, article_ref: 제225조 }
+    - { mapping_id: hazardous-chemicals-work, law_id: osh-act, article_ref: 제114조 }
 - name: demolition-query
   query:
     keywords: [해체]
@@ -198,6 +200,7 @@
   must_include_articles:
     - { mapping_id: painting-work, law_id: osh-rule, article_ref: 제422조 }
     - { mapping_id: painting-work, law_id: osh-act, article_ref: 제114조 }
+    - { mapping_id: painting-work, law_id: osh-act, article_ref: 제115조 }
 - name: asbestos-query
   query:
     keywords: [석면]
