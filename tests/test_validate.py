@@ -89,8 +89,8 @@ def test_bad_date_range_is_caught(tmp_path):
     data = _copy_data(tmp_path)
     f = data / "mappings" / "welding-cutting.yaml"
     txt = f.read_text(encoding="utf-8").replace(
-        'valid_from: "2025-09-01"\n        valid_until: null',
-        'valid_from: "2025-09-01"\n        valid_until: "2018-01-01"',
+        'valid_from: "2021-05-28"\n        valid_until: null',
+        'valid_from: "2021-05-28"\n        valid_until: "2018-01-01"',
     )
     f.write_text(txt, encoding="utf-8")
     report = validate_data(data, SCHEMA_DIR)
@@ -168,7 +168,7 @@ def _valid_from_errors(report) -> list[str]:
 def test_enforcement_date_passes(tmp_path):
     """제417호는 공포한 날(2024-06-28)부터 시행한다."""
     data = _copy_data(tmp_path)
-    _set_valid_from(data, "work-at-height.yaml", "제42조", "2024-06-28")
+    _set_valid_from(data, "ladder-work.yaml", "제42조", "2024-06-28")
     report = validate_data(data, SCHEMA_DIR)
     assert report.ok, report.errors
 
@@ -176,10 +176,10 @@ def test_enforcement_date_passes(tmp_path):
 def test_promulgation_date_is_rejected(tmp_path):
     """제273호는 2019-12-26 공포, 2020-01-16 시행. 공포일은 시행일 자리에 못 온다."""
     data = _copy_data(tmp_path)
-    _set_valid_from(data, "work-at-height.yaml", "제42조", "2019-12-26")
+    _set_valid_from(data, "ladder-work.yaml", "제42조", "2019-12-26")
     errors = _valid_from_errors(validate_data(data, SCHEMA_DIR))
     assert len(errors) == 1, errors
-    assert "work-at-height.yaml: 제42조" in errors[0]
+    assert "ladder-work.yaml: 제42조" in errors[0]
     assert "제273호의 공포일" in errors[0] and "2020-01-16" in errors[0]
 
 
@@ -214,7 +214,7 @@ def test_partially_deferred_article_accepts_both_dates():
 
 def test_unknown_date_tells_the_contributor_to_add_a_verified_row(tmp_path):
     data = _copy_data(tmp_path)
-    _set_valid_from(data, "work-at-height.yaml", "제42조", "2022-02-02")
+    _set_valid_from(data, "ladder-work.yaml", "제42조", "2022-02-02")
     errors = _valid_from_errors(validate_data(data, SCHEMA_DIR))
     assert len(errors) == 1, errors
     assert "표에 없는 날짜" in errors[0]
@@ -236,7 +236,7 @@ def test_law_without_a_table_is_not_checked(tmp_path):
     """표가 없는 법령의 날짜는 이 규칙이 건드리지 않는다."""
     data = _copy_data(tmp_path)
     (data / "amendments" / "osh-rule.yaml").unlink()
-    _set_valid_from(data, "work-at-height.yaml", "제42조", "2019-12-26")
+    _set_valid_from(data, "ladder-work.yaml", "제42조", "2019-12-26")
     report = validate_data(data, SCHEMA_DIR)
     assert report.ok, report.errors
 
@@ -284,3 +284,80 @@ def test_table_schema_violation_is_caught(tmp_path):
     _rewrite_yaml(data / "amendments" / "osh-rule.yaml", edit)
     report = validate_data(data, SCHEMA_DIR)
     assert any("osh-rule.yaml" in e and "promulgated_on" in e for e in report.errors), report.errors
+
+
+# --- unchanged_since: 뒤의 개정이 요약한 의무를 바꾸지 않은 항목 -------------
+
+
+def _unchanged_errors(report) -> list[str]:
+    return [e for e in report.errors if "unchanged_since" in e]
+
+
+def test_unchanged_since_record_without_its_mapping_entry_is_an_error(tmp_path):
+    """매핑의 날짜를 고치면 기록도 따라 고쳐야 한다. 짝 없는 기록은 남지 않는다."""
+    data = _copy_data(tmp_path)
+    _set_valid_from(data, "machine-servicing.yaml", "제87조", "2025-06-29")
+    report = validate_data(data, SCHEMA_DIR)
+    errors = _unchanged_errors(report)
+    assert len(errors) == 1 and report.errors == errors, report.errors
+    assert "machine-servicing 제87조 2011-07-06" in errors[0]
+    assert "매핑 항목이 없습니다" in errors[0]
+
+
+def test_unchanged_since_must_name_known_later_amendments(tmp_path):
+    data = _copy_data(tmp_path)
+
+    def edit(doc):
+        record = next(
+            r for r in doc["unchanged_since"]
+            if r["mapping_id"] == "machine-servicing" and r["article_ref"] == "제87조"
+        )
+        record["later_amendments"] = [30, 9999]
+
+    _rewrite_yaml(data / "amendments" / "osh-rule.yaml", edit)
+    errors = _unchanged_errors(validate_data(data, SCHEMA_DIR))
+    assert len(errors) == 2, errors
+    assert any("제30호" in e and "뒤의 개정이 아닙니다" in e for e in errors)
+    assert any("제9999호" in e and "표에 없는 부령" in e for e in errors)
+
+
+def test_unchanged_since_duplicate_is_an_error(tmp_path):
+    data = _copy_data(tmp_path)
+    _rewrite_yaml(
+        data / "amendments" / "osh-rule.yaml",
+        lambda doc: doc["unchanged_since"].append(dict(doc["unchanged_since"][0])),
+    )
+    errors = _unchanged_errors(validate_data(data, SCHEMA_DIR))
+    assert len(errors) == 1 and "두 번" in errors[0], errors
+
+
+def test_unchanged_since_requires_amendments_and_a_reason(tmp_path):
+    """부령 번호와 이유 없이 날짜만 통과시키는 기록은 스키마가 받지 않는다."""
+    data = _copy_data(tmp_path)
+
+    def edit(doc):
+        del doc["unchanged_since"][0]["reason"]
+        doc["unchanged_since"][1]["later_amendments"] = []
+
+    _rewrite_yaml(data / "amendments" / "osh-rule.yaml", edit)
+    report = validate_data(data, SCHEMA_DIR)
+    assert any("'reason' is a required property" in e for e in report.errors), report.errors
+    assert any("later_amendments" in e for e in report.errors), report.errors
+
+
+def test_base_date_is_rejected_when_the_whole_change_to_the_article_was_deferred():
+    """부령이 그 조에서 고친 것이 유예된 항·호뿐이면 기본 시행일은 그 조의 날짜가 아니다.
+
+    제417호는 제87조에서 제8항·제9항만 고쳤고 둘 다 2025-06-29 로 유예했다.
+    제450호의 제241조(제2항제4호 후단), 제206호의 제14조(제2항 후단)도 같다.
+    """
+    table = _amendment_table()
+    assert table.problem("제87조", "2025-06-29") is None
+    assert "2025-06-29" in table.problem("제87조", "2024-06-28")
+    assert table.problem("제241조", "2026-03-02") is None
+    assert "2026-03-02" in table.problem("제241조", "2025-09-01")
+    assert table.problem("제14조", "2018-12-29") is None
+    assert "2018-12-29" in table.problem("제14조", "2017-12-28")
+    # 같은 단서에 묶였어도 다른 항이 기본 시행일에 시행된 조문은 두 날짜를 다 받는다.
+    assert table.problem("제42조", "2017-12-28") is None
+    assert table.problem("제184조", "2024-06-28") is None

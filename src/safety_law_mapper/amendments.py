@@ -6,6 +6,12 @@
 부령별 시행일 표이고, 여기서는 매핑의 날짜가 그 표에 있는 시행일인지 본다.
 
 표가 없는 법령은 검사하지 않는다.
+
+`valid_from` 은 조 단위가 아니라 **요약이 서술하는 의무** 단위다. 조문이 나중에
+개정됐어도 요약한 항·호가 그대로면 이른 날짜가 맞다. 그런 항목은 표의
+`unchanged_since` 에 (매핑, 조문, 날짜)별로 "뒤의 어느 부령이 왜 무관한지"를
+적어 둔다. 이 기록이 없는 이른 날짜는 `scripts/check_article_dates.py` 가 낡은
+값으로 잡는다.
 """
 
 from __future__ import annotations
@@ -49,12 +55,28 @@ class Amendment:
 
 
 @dataclass(frozen=True)
+class UnchangedSince:
+    """뒤의 개정이 요약한 의무를 바꾸지 않아 이른 valid_from 을 유지하는 항목."""
+
+    mapping_id: str
+    article_ref: str
+    valid_from: str
+    later_amendments: tuple[int, ...]
+    reason: str
+
+    @property
+    def key(self) -> tuple[str, str, str]:
+        return (self.mapping_id, self.article_ref, self.valid_from)
+
+
+@dataclass(frozen=True)
 class AmendmentTable:
     law_id: str
     file_name: str
     amendments: tuple[Amendment, ...]
     # (mapping_id, article_ref, valid_from) — 규칙 도입 전부터 있던 위반
     known_exceptions: frozenset[tuple[str, str, str]] = field(default_factory=frozenset)
+    unchanged_since: tuple[UnchangedSince, ...] = ()
 
     @classmethod
     def from_doc(cls, doc: dict, file_name: str) -> AmendmentTable:
@@ -79,11 +101,22 @@ class AmendmentTable:
             (e["mapping_id"], e["article_ref"], str(e["valid_from"]))
             for e in doc.get("known_exceptions") or []
         )
+        unchanged = tuple(
+            UnchangedSince(
+                mapping_id=e["mapping_id"],
+                article_ref=e["article_ref"],
+                valid_from=str(e["valid_from"]),
+                later_amendments=tuple(e["later_amendments"]),
+                reason=e["reason"],
+            )
+            for e in doc.get("unchanged_since") or []
+        )
         return cls(
             law_id=doc["law_id"],
             file_name=file_name,
             amendments=amendments,
             known_exceptions=exceptions,
+            unchanged_since=unchanged,
         )
 
     def consistency_errors(self) -> list[str]:
@@ -105,6 +138,53 @@ class AmendmentTable:
                     errors.append(
                         f"{label}: 유예 시행일 {d.enforced_on} ({d.clause}) 이"
                         f" 기본 시행일 {a.enforced_on} 보다 늦지 않습니다"
+                    )
+        return errors
+
+    def promulgated_on(self, number: int) -> str | None:
+        for a in self.amendments:
+            if a.number == number:
+                return a.promulgated_on
+        return None
+
+    def unchanged_record(
+        self, mapping_id: str, article_ref: str, date: str
+    ) -> UnchangedSince | None:
+        for record in self.unchanged_since:
+            if record.key == (mapping_id, article_ref, date):
+                return record
+        return None
+
+    def unchanged_since_errors(self, recorded: set[tuple[str, str, str]]) -> list[str]:
+        """`unchanged_since` 기록 자체의 모순.
+
+        recorded 는 매핑에 실제로 있는 (mapping_id, article_ref, valid_from) 이다.
+        매핑이 고쳐지거나 지워져 짝이 없어진 기록은 남겨 두지 않는다 — 아무도
+        대조하지 않는 기록이 다음 사람에게 "검토된 값"으로 보이기 때문이다.
+        """
+        errors = []
+        seen: set[tuple[str, str, str]] = set()
+        for record in self.unchanged_since:
+            label = (
+                f"{self.file_name}: unchanged_since {record.mapping_id}"
+                f" {record.article_ref} {record.valid_from}"
+            )
+            if record.key in seen:
+                errors.append(f"{label}: 같은 항목이 두 번 적혀 있습니다")
+            seen.add(record.key)
+            if record.key not in recorded:
+                errors.append(
+                    f"{label}: 이 valid_from 을 가진 매핑 항목이 없습니다 —"
+                    f" 매핑을 고쳤다면 이 기록도 지우거나 고칩니다"
+                )
+            for number in record.later_amendments:
+                promulgated = self.promulgated_on(number)
+                if promulgated is None:
+                    errors.append(f"{label}: 제{number}호는 표에 없는 부령입니다")
+                elif promulgated <= record.valid_from:
+                    errors.append(
+                        f"{label}: 제{number}호({promulgated} 공포)는 {record.valid_from}"
+                        f" 보다 뒤의 개정이 아닙니다"
                     )
         return errors
 

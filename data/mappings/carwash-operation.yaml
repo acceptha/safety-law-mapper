@@ -42,7 +42,7 @@ applicable_laws:
         obligation_type: provision
         obligation_subject: employer
         summary_ko: 작업조건에 맞는 보호구(고압 분사 시 보안경, 감전·정전기 대전 위험 장소에서 안전화 등)를 근로자 수 이상 지급·착용 조치
-        valid_from: "2024-06-28"
+        valid_from: "2011-07-06"
         valid_until: null
         source_url: https://www.law.go.kr/법령/산업안전보건기준에관한규칙/제32조
       - article_ref: 제87조
@@ -50,7 +50,7 @@ applicable_laws:
         obligation_type: provision
         obligation_subject: employer
         summary_ko: 자동세차기의 회전 브러시·구동 체인 등 원동기·회전축·기어·벨트의 위험 부위에 덮개·울 등 설치
-        valid_from: "2025-06-29"
+        valid_from: "2011-07-06"
         valid_until: null
         source_url: https://www.law.go.kr/법령/산업안전보건기준에관한규칙/제87조
       - article_ref: 제88조
@@ -82,7 +82,7 @@ applicable_laws:
         obligation_type: provision
         obligation_subject: employer
         summary_ko: 물·습기가 있는 장소에 설치되거나 도전성 높은 곳에서 사용하는 전기 기계·기구(고압세척기 등)에 접지, 접지설비의 적정상태 상시 점검 및 이상 시 즉시 보수·재설치
-        valid_from: "2021-11-19"
+        valid_from: "2011-07-06"
         valid_until: null
         source_url: https://www.law.go.kr/법령/산업안전보건기준에관한규칙/제302조
       - article_ref: 제304조
