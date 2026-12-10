@@ -12,15 +12,33 @@
 const EXACT_WEIGHT = 2;
 const PARTIAL_WEIGHT = 1;
 
+// False compounds: words that contain another keyword in spelling but not in
+// meaning ('크레인' in '포크레인'). Same table as _FALSE_COMPOUNDS in
+// matcher.py — the reasons are written there. Change both together.
+const FALSE_COMPOUNDS = {
+  포크레인: ["크레인", "포크"],
+  낙하물: ["하물"],
+  방호선반: ["선반"],
+};
+
+// `whole.includes(part)`, not counting occurrences inside a false compound.
+export function contains(whole, part) {
+  if (!whole.includes(part)) return false;
+  for (const [compound, parts] of Object.entries(FALSE_COMPOUNDS)) {
+    if (parts.includes(part)) whole = whole.split(compound).join("\0");
+  }
+  return whole.includes(part);
+}
+
 export function keywordScore(mapping, queryKeywords) {
   let score = 0;
   const eks = mapping.work_type.keywords;
   for (const qk of queryKeywords) {
     if (eks.includes(qk)) {
       score += EXACT_WEIGHT;
-    } else if (eks.some((ek) => ek.includes(qk) || qk.includes(ek))) {
+    } else if (eks.some((ek) => contains(ek, qk) || contains(qk, ek))) {
       score += PARTIAL_WEIGHT;
-    } else if (mapping.work_type.name_ko.includes(qk)) {
+    } else if (contains(mapping.work_type.name_ko, qk)) {
       score += PARTIAL_WEIGHT;
     }
   }

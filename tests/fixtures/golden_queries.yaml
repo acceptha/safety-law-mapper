@@ -200,8 +200,7 @@
     keywords: [타워크레인, 설치]
   must_include_mappings: [tower-crane-assembly, crane-lifting]
   # '포크레인' 키워드를 가진 굴착기 매핑이 크레인 질의에 섞이면 안 된다.
-  # 맨 '크레인' 질의는 아직 부분일치로 굴착기가 나온다 (#20) — 고쳐지면
-  # crane-generic-keyword에도 같은 배제를 건다.
+  # 맨 '크레인' 질의의 같은 배제는 crane-generic-keyword가 건다 (#20).
   must_exclude_mappings: [excavator-operation]
   top_mapping: tower-crane-assembly
   must_include_articles:
@@ -241,7 +240,40 @@
 - name: crane-generic-keyword
   query:
     keywords: [크레인]
+  # '타워크레인'은 크레인이라 부분일치로 남고, '포크레인'은 굴착기라 빠진다 (#20).
   must_include_mappings: [crane-lifting, tower-crane-assembly]
+  must_exclude_mappings: [excavator-operation]
+  top_mapping: crane-lifting
+- name: poclain-is-not-a-crane-or-a-fork
+  query:
+    keywords: [포크레인]
+  must_include_mappings: [excavator-operation]
+  must_exclude_mappings: [crane-lifting, tower-crane-assembly, forklift-operation]
+  top_mapping: excavator-operation
+- name: fork-is-not-poclain
+  query:
+    keywords: [포크]
+  must_include_mappings: [forklift-operation]
+  must_exclude_mappings: [excavator-operation]
+  top_mapping: forklift-operation
+- name: lathe-is-not-protective-shelf
+  query:
+    keywords: [선반]
+  must_include_mappings: [machine-servicing]
+  # 공작기계 선반(lathe)과 방호선반(shelf)은 글자만 같다 (#20).
+  must_exclude_mappings: [falling-object-protection]
+  top_mapping: machine-servicing
+- name: protective-shelf-is-not-lathe
+  query:
+    keywords: [방호선반]
+  must_include_mappings: [falling-object-protection]
+  must_exclude_mappings: [machine-servicing]
+  top_mapping: falling-object-protection
+- name: suspended-load-is-not-falling-object
+  query:
+    keywords: [하물]
+  must_include_mappings: [crane-lifting]
+  must_exclude_mappings: [falling-object-protection]
   top_mapping: crane-lifting
 - name: noise-query
   query:
@@ -441,6 +473,8 @@
   query:
     keywords: [낙하물]
   must_include_mappings: [falling-object-protection]
+  # 크레인의 키워드 '하물'은 '낙하물'의 부분 문자열일 뿐이다 (#20).
+  must_exclude_mappings: [crane-lifting]
   top_mapping: falling-object-protection
   must_include_articles:
     - { mapping_id: falling-object-protection, law_id: osh-rule, article_ref: 제14조 }
@@ -449,6 +483,7 @@
   query:
     keywords: [낙하물 방지망]
   must_include_mappings: [falling-object-protection]
+  must_exclude_mappings: [crane-lifting]
   top_mapping: falling-object-protection
 - name: category-falling-object
   query:
