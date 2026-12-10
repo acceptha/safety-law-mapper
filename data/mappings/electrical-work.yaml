@@ -2,7 +2,7 @@ mapping_id: electrical-work
 work_type:
   name_ko: 전기작업 (감전 위험 작업)
   category: electrical
-  keywords: [전기, 감전, 정전, 활선, 충전부, 접지]
+  keywords: [전기, 감전, 정전, 활선, 충전부, 접지, 누전차단기]
 conditions:
   min_employees: null
   max_employees: null

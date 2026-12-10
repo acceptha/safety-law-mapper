@@ -94,6 +94,17 @@
   must_include_articles:
     - { mapping_id: electrical-work, law_id: osh-rule, article_ref: 제319조 }
     - { mapping_id: electrical-work, law_id: osh-rule, article_ref: 제304조 }
+# 제304조는 세차장 매핑에만 있어 `누전차단기` 검색이 빈 결과였다 (#29).
+# 세차장은 이 말을 키워드로 갖지 않는다 — 일반 답은 전기작업이다.
+- name: earth-leakage-breaker-query
+  query:
+    keywords: [누전차단기]
+  must_include_mappings: [electrical-work]
+  must_exclude_mappings: [carwash-operation]
+  top_mapping: electrical-work
+  must_include_articles:
+    - { mapping_id: electrical-work, law_id: osh-rule, article_ref: 제304조 }
+    - { mapping_id: electrical-work, law_id: osh-rule, article_ref: 제302조 }
 - name: scaffold-query
   query:
     keywords: [비계]

@@ -57,7 +57,7 @@ applicable_laws:
         article_title: 물질안전보건자료대상물질 용기 등의 경고표시
         obligation_type: provision
         obligation_subject: employer
-        summary_ko: 사업장에서 사용하는 MSDS 대상 도료·희석제 등을 담은 용기에 경고표시 부착 (공급자가 이미 경고표시를 한 용기, 옮겨 담기 위해 일시적으로 쓰는 용기는 제외)
+        summary_ko: 사업장에서 사용하는 MSDS 대상 도료·희석제 등을 담은 용기에 경고표시 부착 (공급자가 이미 경고표시를 한 용기, 경고표시가 된 용기에서 옮겨 담기 위해 일시적으로 쓰는 용기는 제외)
         valid_from: "2021-01-16"
         valid_until: null
         source_url: https://www.law.go.kr/법령/산업안전보건법/제115조
