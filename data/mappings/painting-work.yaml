@@ -39,7 +39,7 @@ applicable_laws:
         article_title: 호흡용 보호구의 지급 등
         obligation_type: provision
         obligation_subject: employer
-        summary_ko: 유기화합물 탱크 내부 작업 등에 송기마스크, 단시간 유기화합물 취급 작업에 방독마스크 지급·착용
+        summary_ko: 유기화합물을 넣었던 탱크 내부의 세척·페인트칠, 유기화합물 취급 특별장소에서의 취급 업무에는 송기마스크를, 밀폐설비나 국소배기장치가 설치되지 않은 장소에서의 유기화합물 취급업무 등에는 송기마스크나 방독마스크를 지급·착용
         valid_from: "2011-07-06"
         valid_until: null
         source_url: https://www.law.go.kr/법령/산업안전보건기준에관한규칙/제450조
