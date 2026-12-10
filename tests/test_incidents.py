@@ -106,6 +106,36 @@ def test_extract_keywords_maps_surface_variants(lexicon, mapping_keywords):
     assert "연삭기" in kws
 
 
+@pytest.mark.parametrize(
+    "text",
+    [
+        "송전탑 위에서 전선 교체 작업 중 지상으로 떨어짐",
+        "나무에 올라가 열매 수확 작업 중 떨어짐",
+        "낙석방지망 설치작업 중 떨어짐",
+        "밟고 있던 판넬이 파손되면서 떨어짐",
+        "밟은 패널이 파손되어 바닥으로 떨어짐",
+        "천막이 찢어져 떨어짐",
+    ],
+)
+def test_fall_location_phrases_become_a_fall_signal(text, lexicon, mapping_keywords):
+    assert "추락" in extract_keywords(text, lexicon, mapping_keywords)
+
+
+@pytest.mark.parametrize(
+    "text",
+    [
+        # 탑·나무·판넬·천막이 나오지만 추락이 아닌 사고들. 맨 단어를 열면 걸린다.
+        "철탑 설치를 위해 벌목 작업 중 쓰러지는 나무에 맞음",
+        "로프에 감긴 재해자가 끌려가 송전탑에 부딪힘",
+        "크레인으로 암석을 운반하던 중 낙석에 맞음",
+        "쓰러지는 세라믹 판넬에 깔림",
+        "고소작업대에 탑승하여 천막 부착작업 중 상부 구조물 사이에 끼임",
+    ],
+)
+def test_fall_location_phrases_stay_narrow(text, lexicon, mapping_keywords):
+    assert "추락" not in extract_keywords(text, lexicon, mapping_keywords)
+
+
 def test_site_type_handles_multiword_phrase():
     """'기계ˑ기구 제조 사업장'처럼 공백이 든 표현도 잡아야 한다 (종전 정규식 실패)."""
     body = "2026. 8. 20. (목), 15:43경\n인천 미추홀구 소재 기계ˑ기구 제조 사업장에서\n떨어짐"
