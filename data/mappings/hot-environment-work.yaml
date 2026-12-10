@@ -69,6 +69,14 @@ applicable_laws:
         valid_from: "2017-12-28"
         valid_until: null
         source_url: https://www.law.go.kr/법령/산업안전보건기준에관한규칙/제567조
+      - article_ref: 제569조
+        article_title: 출입의 금지
+        obligation_type: general
+        obligation_subject: employer
+        summary_ko: 다량의 고열물체를 취급하는 장소나 매우 뜨거운 장소에 관계 근로자가 아닌 사람의 출입을 금지하고 그 내용을 보기 쉬운 장소에 게시 (근로자도 허락 없이 출입 금지)
+        valid_from: "2011-07-06"
+        valid_until: null
+        source_url: https://www.law.go.kr/법령/산업안전보건기준에관한규칙/제569조
       - article_ref: 제571조
         article_title: 소금과 음료수 등의 비치
         obligation_type: provision

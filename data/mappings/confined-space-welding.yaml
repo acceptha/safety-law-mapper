@@ -26,7 +26,7 @@ applicable_laws:
         article_title: 산소 및 유해가스 농도의 측정 및 기록 등
         obligation_type: measurement
         obligation_subject: employer
-        summary_ko: 용접 흄·가스 발생 환경에서 산소·유해가스 농도 측정
+        summary_ko: 용접 흄·가스가 발생하는 밀폐공간에서 작업 시작 전(일시 중단 후 재개 포함)에 측정·평가 지식과 실무경험이 있는 사람을 지정해 측정장비를 지급하고 산소·유해가스 농도를 측정해 적정공기 유지 여부를 평가하게 할 것. 적정공기가 유지되지 않는다고 평가되면 환기하거나 공기호흡기·송기마스크를 지급해 착용하도록 할 것. 측정·평가 결과는 측정자 성명과 일시·장소·결과 등을 기록해 3년간 보존할 것
         valid_from: "2025-12-01"
         valid_until: null
         source_url: https://www.law.go.kr/법령/산업안전보건기준에관한규칙/제619조의2
@@ -42,7 +42,7 @@ applicable_laws:
         article_title: 감시인의 배치 등
         obligation_type: appointment
         obligation_subject: employer
-        summary_ko: 밀폐공간 외부에 감시인 배치, 작업자와 상시 연락 설비 유지 (이상 시 관할 소방관서 신고)
+        summary_ko: 작업상황을 감시할 감시인을 지정해 밀폐공간 외부에 배치하고, 작업장과 외부 감시인 간에 항상 연락할 수 있는 설비를 설치할 것. 감시인은 근로자에게 이상이 있으면 지체 없이 관할 소방관서에 신고하고 그 장의 협조를 받아 적절한 조치를 한 후 즉시 사업주와 관리감독자에게 알릴 것
         valid_from: "2025-12-01"
         valid_until: null
         source_url: https://www.law.go.kr/법령/산업안전보건기준에관한규칙/제623조
