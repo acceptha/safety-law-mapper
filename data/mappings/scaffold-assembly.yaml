@@ -50,7 +50,7 @@ applicable_laws:
         obligation_type: general
         obligation_subject: employer
         summary_ko: 비계의 구조와 재료에 따라 작업발판의 최대적재하중을 정하고 이를 초과해 싣지 말 것
-        valid_from: "2024-06-28"
+        valid_from: "2011-07-06"
         valid_until: null
         source_url: https://www.law.go.kr/법령/산업안전보건기준에관한규칙/제55조
 references:

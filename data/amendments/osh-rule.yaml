@@ -184,10 +184,18 @@ amendments:
         scope: article
         articles: [제179조]
         clause: 제179조
+      # 단서 원문은 "제43조제1항 후단, 제179조, 제442조제1항 각 호 외의 부분 단서 및
+      # 제503조제3항". 제273호가 제43조에서 고친 것은 제1항 후단(수직형 추락방망 성능기준)
+      # 뿐이고 제503조에서 고친 것은 제3항(인용 조문)뿐이라, 2020-01-16 에는 두 조에서
+      # 시행된 것이 없다. 제442조는 제2항(인용 별표)도 고쳤고 그쪽은 2020-01-16 시행이다.
+      - enforced_on: "2021-01-16"
+        scope: article
+        articles: [제43조, 제503조]
+        clause: 제43조제1항 후단 및 제503조제3항
       - enforced_on: "2021-01-16"
         scope: partial
-        articles: [제43조, 제442조, 제503조]
-        clause: 제43조제1항 후단, 제442조제1항 각 호 외의 부분 단서 및 제503조제3항
+        articles: [제442조]
+        clause: 제442조제1항 각 호 외의 부분 단서
 
   - number: 321
     kind: 일부개정
@@ -217,8 +225,10 @@ amendments:
         scope: article
         articles: [제221조의2, 제221조의3, 제221조의4]
         clause: 제221조의2부터 제221조의4까지
+      # 제367호가 제449조에서 고친 것은 제2항(별표 12 인용 번호)뿐이라 2022-10-18 에는
+      # 제449조에서 시행된 것이 없다.
       - enforced_on: "2023-10-19"
-        scope: partial
+        scope: article
         articles: [제449조]
         clause: 제449조제2항 및 별표 12 제1호부터 제3호까지
 
@@ -316,6 +326,16 @@ unchanged_since:
     valid_from: "2011-07-06"
     later_amendments: [144, 399]
     reason: 제144호·제399호는 제2호(난간대)와 각 호 외의 부분 어미(하여야→해야)만 개정. 요약은 제3호(발끝막이판)
+  - mapping_id: mobile-scaffold-work
+    article_ref: 제13조
+    valid_from: "2011-07-06"
+    later_amendments: [144, 399]
+    reason: 제144호는 제2호 단서(계단 측면 난간기둥 간격 25cm 이하면 중간 난간대 생략) 신설, 제399호는 그 단서의 범위와 각 호 외의 부분·제2호 어미(하여야→해야)만 개정. 요약은 제1호(구성)·제2호 본문 전단(상부 난간대 90cm 이상)·제7호(100kg 하중)이고 문언은 그대로
+  - mapping_id: roof-work
+    article_ref: 제13조
+    valid_from: "2011-07-06"
+    later_amendments: [144, 399]
+    reason: 제144호는 제2호 단서(계단 측면 난간기둥 간격 25cm 이하면 중간 난간대 생략) 신설, 제399호는 그 단서의 범위와 각 호 외의 부분·제2호 어미(하여야→해야)만 개정. 요약은 제1호(구성)·제2호 본문 전단(상부 난간대 90cm 이상)·제3호 본문(발끝막이판 10cm 이상)이고 문언은 그대로
   - mapping_id: falling-object-protection
     article_ref: 제14조
     valid_from: "2018-12-29"
@@ -391,11 +411,26 @@ unchanged_since:
     valid_from: "2017-12-28"
     later_amendments: [321, 367, 417]
     reason: 제321호는 제2항 어미(하여야→해야), 제367호는 제3항, 제417호는 제4항(이동식 사다리) 신설. 요약은 제1항·제2항이고 '추락방호망' 용어는 제206호부터
+  - mapping_id: work-at-height
+    article_ref: 제43조
+    valid_from: "2021-01-16"
+    later_amendments: [367]
+    reason: 제367호는 제1항 후단의 「산업표준화법」 인용 문구만 정리. 후단(수직형 추락방망 성능기준 적합)은 제273호 신설, 부칙상 2021-01-16 시행
   - mapping_id: scaffold-assembly
     article_ref: 제54조
     valid_from: "2011-07-06"
     later_amendments: [367]
     reason: 제367호는 제2항에서 「산업표준화법」 인용 문구를 빼고 어미를 고친 자구 정리. 의무 내용은 그대로
+  - mapping_id: scaffold-assembly
+    article_ref: 제55조
+    valid_from: "2011-07-06"
+    later_amendments: [417]
+    reason: 제417호 전문개정은 제2항·제3항(달비계 안전계수)을 삭제하고 제1항 어미(아니 된다→안 된다)를 고친 것. 요약은 종전 제1항이고 의무 내용은 그대로
+  - mapping_id: mobile-scaffold-work
+    article_ref: 제68조
+    valid_from: "2011-07-06"
+    later_amendments: [263, 417]
+    reason: 제263호는 제1호 아웃트리거의 괄호 풀이(outrigger→outrigger, 전도방지용 지지대)를 고치고 제417호는 그 괄호를 삭제한 자구 정리. 의무 내용은 그대로
   - mapping_id: forklift-operation
     article_ref: 제86조
     valid_from: "2011-07-06"
@@ -427,6 +462,11 @@ unchanged_since:
     later_amendments: [417]
     reason: 제417호는 제2항(감응식→감응형 안전장치)만 개정. 요약은 제1항
   - mapping_id: crane-lifting
+    article_ref: 제134조
+    valid_from: "2011-07-06"
+    later_amendments: [182, 251]
+    reason: 제182호는 제1항 괄호 안 승강기 방호장치 용어(조속기→속도조절기), 제251호는 제1항제3호 삭제·제4호(간이리프트→리프트)만 개정. 요약은 크레인(제1호·제2호)의 방호장치 조정이고 문언은 그대로
+  - mapping_id: crane-lifting
     article_ref: 제142조
     valid_from: "2013-07-01"
     later_amendments: [242, 263, 273, 367]
@@ -436,32 +476,37 @@ unchanged_since:
     valid_from: "2013-07-01"
     later_amendments: [242, 263, 273, 367]
     reason: 제242호·제273호는 제2항, 제263호·제367호는 제3항만 개정. 요약은 제1항(제77호 개정, 부칙상 2013-07-01 시행)
+  - mapping_id: cargo-vehicle-work
+    article_ref: 제171조
+    valid_from: "2011-07-06"
+    later_amendments: [399]
+    reason: 제399호는 "부동침하와 방지 및 갓길 붕괴"의 오기(와 방지)를 바로잡고 어미(하여야→해야)를 고친 자구 정리. 의무 내용은 그대로
+  - mapping_id: forklift-operation
+    article_ref: 제171조
+    valid_from: "2011-07-06"
+    later_amendments: [399]
+    reason: 제399호는 "부동침하와 방지 및 갓길 붕괴"의 오기(와 방지)를 바로잡고 어미(하여야→해야)를 고친 자구 정리. 의무 내용은 그대로
+  - mapping_id: forklift-operation
+    article_ref: 제180조
+    valid_from: "2019-01-31"
+    later_amendments: [367]
+    reason: 제367호는 제3호의 「산업표준화법」 인용 문구를 빼고 각 호 외의 부분 어미를 고친 자구 정리. 헤드가드 기준(제3호 한국산업표준 높이 기준·제4호 삭제)은 제242호 개정 그대로
   - mapping_id: industrial-robot-work
     article_ref: 제222조
     valid_from: "2011-07-06"
     later_amendments: [153]
     reason: 제153호는 각 호 외의 부분에서 교시 정의의 괄호 표기만 고친 자구 정리. 의무 내용은 그대로
+  - mapping_id: industrial-robot-work
+    article_ref: 제223조
+    valid_from: "2018-08-14"
+    later_amendments: [367, 417]
+    reason: 제367호는 「산업표준화법」 인용 문구와 어미, 제417호는 감응형의 한자 병기(感應形)만 정리. 울타리·감응형 방호장치 요건은 제225호 개정 그대로
   - mapping_id: gas-welding
     article_ref: 제233조
     valid_from: "2011-07-06"
     later_amendments: [321]
     reason: 제321호는 각 호 외의 부분 어미(하여야→해야)와 제4호의 '명찰→이름표'만 고친 자구 정리. 의무 내용은 그대로
   - mapping_id: confined-space-welding
-    article_ref: 제241조
-    valid_from: "2020-01-16"
-    later_amendments: [450]
-    reason: 제450호는 제2항제4호 후단(용접방화포 성능인증, 2026-03-02 시행)만 신설. 요약은 그 후단을 서술하지 않음
-  - mapping_id: gas-welding
-    article_ref: 제241조
-    valid_from: "2020-01-16"
-    later_amendments: [450]
-    reason: 제450호는 제2항제4호 후단(용접방화포 성능인증, 2026-03-02 시행)만 신설. 요약은 그 후단을 서술하지 않음
-  - mapping_id: welding-cutting
-    article_ref: 제241조
-    valid_from: "2020-01-16"
-    later_amendments: [450]
-    reason: 제450호는 제2항제4호 후단(용접방화포 성능인증, 2026-03-02 시행)만 신설. 요약은 그 후단을 서술하지 않음
-  - mapping_id: confined-space-welding
     article_ref: 제241조의2
     valid_from: "2021-05-28"
     later_amendments: [367]
@@ -476,6 +521,11 @@ unchanged_since:
     valid_from: "2021-05-28"
     later_amendments: [367]
     reason: 제367호는 제3항(대피용 방연장비)만 개정. 요약은 제1항(제321호 개정)
+  - mapping_id: electrical-work
+    article_ref: 제301조
+    valid_from: "2011-07-06"
+    later_amendments: [263]
+    reason: 제263호는 제2항(밀폐공간 노출 충전부)의 방책→울타리만 개정. 요약은 제1항
   - mapping_id: carwash-operation
     article_ref: 제302조
     valid_from: "2011-07-06"
@@ -531,6 +581,16 @@ unchanged_since:
     valid_from: "2025-07-17"
     later_amendments: [454]
     reason: 제454호는 제3항 소방관서 괄호에 '이하 같다'를 더한 자구 정리. 의무 내용은 제448호 전문개정 그대로
+  - mapping_id: cold-environment-work
+    article_ref: 제566조
+    valid_from: "2011-07-06"
+    later_amendments: [206, 362, 448]
+    reason: 제206호는 폭염 옥외작업 추가, 제362호는 각 호로 나누며 폭염 요건(제2호)과 어미(하여야→해야)를 고침, 제448호는 각 호를 삭제하고 본문을 고열·한랭·다습 작업으로 되돌림. 고열·한랭·다습 작업의 휴식 등 조치 의무는 전부개정 문언 그대로
+  - mapping_id: hot-environment-work
+    article_ref: 제566조
+    valid_from: "2011-07-06"
+    later_amendments: [206, 362, 448]
+    reason: 제206호는 폭염 옥외작업 추가, 제362호는 각 호로 나누며 폭염 요건(제2호)과 어미(하여야→해야)를 고침, 제448호는 각 호를 삭제하고 본문을 고열·한랭·다습 작업으로 되돌림. 고열·한랭·다습 작업의 휴식 등 조치 의무는 전부개정 문언 그대로
   - mapping_id: cold-environment-work
     article_ref: 제567조
     valid_from: "2011-07-06"
